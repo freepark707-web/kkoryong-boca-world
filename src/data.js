@@ -1,44 +1,45 @@
 // ============================================================================
-// 🐉✨ 꼬룡이 보카 월드 (Kkoryong Boca World · Thế Giới Kkoryong Boca)
-// 중앙 데이터: 4대 룸 · 꼬룡이 4형제 + 토카식 친구들 · 한/베 어휘 · 선물 · 학습
+// 🐉✨ 꼬룡이 보카 월드 V2 (Kkoryong Boca World V2 — Part A + Part B 통합!)
+// - 3칸 광폭 아파트 + 가구 꾸미기 16종 + 비밀 요리 레시피 8종 + 손에 쥐기 + 전신 의상
+// - 📸 내 얼굴 인형 만들기 + 📸 라이브 카메라 AR 꼬룡이 펫/먹방 놀이방
+// - 한·베 원어민 발음 · 베이커리 숫자 주문 · 아쿠아리움 치료 · 이젤 색칠 · 칠판 따라쓰기
 // ============================================================================
 
 export const LANG_UI = {
   both: {
     badge: "🇰🇷+🇻🇳",
     title: "꼬룡이 보카 월드",
-    sub: "Thế Giới Kkoryong Boca",
-    play: "놀러가기! · Chơi ngay!",
-    gift: "무료 선물 · Quà!",
-    trayHint: "캐릭터를 방으로 끌어와요! · Kéo nhân vật vào phòng!",
+    sub: "Thế Giới Kkoryong Boca V2",
+    play: "아파트 놀러가기!",
+    arPlay: "📸 카메라 AR 놀이!",
+    faceDoll: "📸 내 얼굴 인형!",
+    gift: "무료 선물",
     resetOk: "방이 반짝반짝 정리됐어요! ✨",
-    giftUnlocked: "깜짝 선물 도착! 🎁",
-    hangWall: "벽에 걸기! · Treo lên tường!",
+    hangWall: "내 방 벽에 걸기! · Treo lên tường!",
     clear: "지우기",
     close: "닫기",
     customTitle: "캐릭터 꾸미기 · Tạo Nhân Vật",
     easelTitle: "매직 색칠 이젤 · Tô Màu Phép Thuật",
     boardTitle: "무지개 글자 칠판 · Tập Viết Cầu Vồng",
     doneTrace: "참 잘했어요! Giỏi quá! 🎁",
-    orderServed: "주문 완성! 띵동! 🎁",
     healed: "다 나았어요! 고마워요! Cảm ơn! 🎁",
-    savedShot: "사진 저장 완료! 📸",
     rooms: {
-      house: "꼬룡이네 집 · Nhà",
+      house: "3칸 꿈의 아파트 · Căn Hộ",
       aquarium: "아쿠아리움 병원 · Thủy Cung",
       bakery: "뚱룡이 베이커리 · Tiệm Bánh",
       salon: "귀룡이 뷰티살롱 · Làm Đẹp",
+      ar: "카메라 AR 놀이방 · Phòng AR",
     },
   },
   ko: {
     badge: "🇰🇷 한국어",
     title: "꼬룡이 보카 월드",
-    sub: "인형놀이 & 한·베 유아학습",
-    play: "놀러가기!",
+    sub: "내 얼굴 인형 · 비밀 요리 · AR 펫",
+    play: "아파트 놀러가기!",
+    arPlay: "📸 카메라 AR 놀이!",
+    faceDoll: "📸 내 얼굴 인형!",
     gift: "무료 선물",
-    trayHint: "캐릭터를 방으로 끌어와요!",
     resetOk: "방이 깨끗하게 정리됐어요! ✨",
-    giftUnlocked: "깜짝 선물 도착! 🎁",
     hangWall: "내 방 벽에 걸기!",
     clear: "지우기",
     close: "닫기",
@@ -46,25 +47,24 @@ export const LANG_UI = {
     easelTitle: "매직 색칠 이젤",
     boardTitle: "무지개 글자 칠판",
     doneTrace: "와아~ 참 잘했어요! 선물 도착! 🎁",
-    orderServed: "주문 완성! 띵동! 선물 도착! 🎁",
     healed: "다 나았어요! 고마워요! 🎁",
-    savedShot: "기념사진 저장 완료! 📸",
     rooms: {
-      house: "꼬룡이네 집",
+      house: "3칸 꿈의 아파트",
       aquarium: "아쿠아리움 병원",
       bakery: "뚱룡이 베이커리",
       salon: "귀룡이 뷰티살롱",
+      ar: "카메라 AR 놀이방",
     },
   },
   vi: {
     badge: "🇻🇳 Tiếng Việt",
     title: "Thế Giới Kkoryong",
-    sub: "Chơi nhà búp bê & Học vui",
-    play: "Vào chơi ngay!",
+    sub: "Búp bê mặt bé · Nấu ăn · AR",
+    play: "Vào nhà chơi ngay!",
+    arPlay: "📸 Chơi Camera AR!",
+    faceDoll: "📸 Tạo Búp Bê Mặt Bé!",
     gift: "Quà miễn phí",
-    trayHint: "Kéo nhân vật vào phòng chơi nhé!",
     resetOk: "Phòng đã gọn gàng rồi! ✨",
-    giftUnlocked: "Mở quà bí mật! 🎁",
     hangWall: "Treo lên tường nhà!",
     clear: "Xóa",
     close: "Đóng",
@@ -72,14 +72,13 @@ export const LANG_UI = {
     easelTitle: "Bảng Tô Màu Phép Thuật",
     boardTitle: "Bảng Tập Viết Cầu Vồng",
     doneTrace: "Bé giỏi quá! Quà tặng nè! 🎁",
-    orderServed: "Xong đơn hàng! Ting ting! 🎁",
     healed: "Khỏe rồi! Cảm ơn bé! 🎁",
-    savedShot: "Đã lưu ảnh kỷ niệm! 📸",
     rooms: {
-      house: "Nhà Kkoryong",
+      house: "Căn Hộ Mơ Ước",
       aquarium: "Bệnh Viện Thủy Cung",
       bakery: "Tiệm Bánh Ttungryong",
       salon: "Tiệm Làm Đẹp",
+      ar: "Phòng Camera AR",
     },
   },
 };
@@ -93,7 +92,7 @@ export const NUMBERS_BILINGUAL = [
   { ko: "다섯! 오!", vi: "Năm!" },
 ];
 
-// 🐉 4 공식 오리지널 꼬룡이 형제 + 👧 4 토카 스타일 인간 친구들 (하단 서랍)
+// 🐉 4 공식 오리지널 꼬룡이 형제 + 👧 4 토카 스타일 인간 친구들
 export const CHARACTERS = [
   {
     id: "kkoryong",
@@ -104,7 +103,7 @@ export const CHARACTERS = [
     greetKo: "안녕! 나는 장난꾸러기 꼬룡이야!",
     greetVi: "Xin chào! Mình là Kkoryong tinh nghịch!",
     defaultRoom: "house",
-    defaultX: 37,
+    defaultX: 18,
     defaultY: 71,
   },
   {
@@ -113,11 +112,11 @@ export const CHARACTERS = [
     asset: "assets/ttungryong.png",
     nameKo: "뚱룡이",
     nameVi: "Ttungryong",
-    greetKo: "냠냠! 도넛 먹고 싶어!",
-    greetVi: "Ngon quá! Mình thích ăn bánh donut!",
-    defaultRoom: "bakery",
-    defaultX: 28,
-    defaultY: 72,
+    greetKo: "냠냠! 냄비에 재료 2개 넣어 요리해 보자!",
+    greetVi: "Ngon quá! Bỏ 2 món vào nồi nấu ăn nào!",
+    defaultRoom: "house",
+    defaultX: 48,
+    defaultY: 71,
   },
   {
     id: "gwiryeong",
@@ -125,7 +124,7 @@ export const CHARACTERS = [
     asset: "assets/gwiryeong.png",
     nameKo: "귀룡이",
     nameVi: "Gwiryeong",
-    greetKo: "거울아 거울아, 나 예쁘지?",
+    greetKo: "거울아 거울아, 내 새 옷 예쁘지?",
     greetVi: "Gương kia ngự ở trên tường, mình xinh quá!",
     defaultRoom: "salon",
     defaultX: 46,
@@ -137,10 +136,10 @@ export const CHARACTERS = [
     asset: "assets/naryong.png",
     nameKo: "나룡이",
     nameVi: "Naryong",
-    greetKo: "하암~ 침대에서 쿨쿨 자고 싶어~",
+    greetKo: "하암~ 폭신한 침대에서 쿨쿨 자고 싶어~",
     greetVi: "Ngáp~ Mình buồn ngủ quá!",
     defaultRoom: "house",
-    defaultX: 62,
+    defaultX: 77,
     defaultY: 71,
   },
   {
@@ -148,8 +147,8 @@ export const CHARACTERS = [
     kind: "human",
     nameKo: "미미",
     nameVi: "Mimi",
-    greetKo: "안녕! 같이 인형놀이 하자!",
-    greetVi: "Chào bạn! Cùng chơi nhà búp bê nhé!",
+    greetKo: "안녕! 옷도 갈아입고 요리도 하자!",
+    greetVi: "Chào bạn! Cùng thay đồ và nấu ăn nhé!",
     defaultRoom: "aquarium",
     defaultX: 43,
     defaultY: 70,
@@ -188,11 +187,11 @@ export const CHARACTERS = [
     kind: "human",
     nameKo: "레오",
     nameVi: "Leo",
-    greetKo: "우와! 신기한 게 가득해!",
-    greetVi: "Oa! Nhiều đồ chơi thú vị quá!",
+    greetKo: "우와! 비밀 레시피를 찾아보자!",
+    greetVi: "Oa! Tìm công thức bí mật nào!",
     defaultRoom: "bakery",
-    defaultX: 64,
-    defaultY: 69,
+    defaultX: 68,
+    defaultY: 72,
     style: {
       skin: "#c68642",
       hairStyle: "spiky",
@@ -225,73 +224,120 @@ export const CHARACTERS = [
   },
 ];
 
-// 🎁 무료 깜짝 선물 도감 (월드맵 선물함 + 학습 놀이 보상으로 잠금 해제!)
+// 🍳 토카 키친 스타일 비밀 요리 레시피 8종! (냄비에 재료 2개 넣으면 새 요리 뿅!)
+export const SECRET_RECIPES = [
+  { id: "r_cake",     pair: ["bread", "strawberry"], emoji: "🎂", ko: "딸기 생일케이크", vi: "Bánh kem dâu tây" },
+  { id: "r_boba",     pair: ["milk", "choco"],       emoji: "🧋", ko: "초코 버블티",     vi: "Trà sữa socola" },
+  { id: "r_pizza",    pair: ["bread", "cheese"],     emoji: "🍕", ko: "치즈 피자",       vi: "Bánh pizza phô mai" },
+  { id: "r_omelet",   pair: ["egg", "rice"],         emoji: "🍛", ko: "황금 오므라이스", vi: "Cơm cuộn trứng" },
+  { id: "r_parfait",  pair: ["icecream", "strawberry"], emoji: "🍨", ko: "딸기 파르페",  vi: "Kem dâu tây" },
+  { id: "r_cupcake",  pair: ["donut", "choco"],      emoji: "🧁", ko: "초코 컵케이크",   vi: "Bánh cupcake socola" },
+  { id: "r_sushi",    pair: ["fish", "rice"],        emoji: "🍣", ko: "연어 초밥",       vi: "Sushi cá hồi" },
+  { id: "r_smoothie", pair: ["watermelon", "milk"],  emoji: "🥤", ko: "수박 스무디",     vi: "Sinh tố dưa hấu" },
+];
+
+// 🛋️ 가구 꾸미기 카탈로그 12종 (3칸 아파트에 자유 배치 + 삭제 + 자동 저장!)
+export const FURNITURE_CATALOG = [
+  { id: "f_sofa",     icon: "🛋️", ko: "구름 소파",     vi: "Ghế sofa mây",    w: 150, h: 90,  kind: "seat" },
+  { id: "f_bunk",     icon: "🛏️", ko: "공주 2층침대",  vi: "Giường tầng",     w: 165, h: 120, kind: "bed" },
+  { id: "f_crib",     icon: "🍼", ko: "아기 요람",     vi: "Nôi em bé",       w: 118, h: 94,  kind: "bed" },
+  { id: "f_cattree",  icon: "🐱", ko: "고양이 캣타워", vi: "Nhà cho mèo",     w: 110, h: 132, kind: "decor" },
+  { id: "f_table",    icon: "🎂", ko: "파티 테이블",   vi: "Bàn tiệc",        w: 145, h: 86,  kind: "decor" },
+  { id: "f_plant",    icon: "🪴", ko: "몬스테라 화분", vi: "Chậu cây xanh",   w: 84,  h: 102, kind: "decor" },
+  { id: "f_lights",   icon: "✨", ko: "별빛 가랜드",   vi: "Đèn ngôi sao",    w: 160, h: 58,  kind: "decor" },
+  { id: "f_rug",      icon: "🌈", ko: "무지개 러그",   vi: "Thảm cầu vồng",   w: 165, h: 68,  kind: "decor" },
+  { id: "f_fishbowl", icon: "🐠", ko: "미니 어항",     vi: "Bể cá mini",      w: 100, h: 92,  kind: "decor" },
+  { id: "f_plush",    icon: "🧸", ko: "대형 곰인형",   vi: "Gấu bông to",     w: 92,  h: 105, kind: "decor" },
+  { id: "f_piano",    icon: "🎹", ko: "핑크 피아노",   vi: "Đàn piano hồng",  w: 135, h: 98,  kind: "music" },
+  { id: "f_swing",    icon: "🎠", ko: "별빛 흔들목마", vi: "Ngựa gỗ",         w: 110, h: 96,  kind: "seat" },
+];
+
+// 🎁 무료 깜짝 선물 도감
 export const GIFT_CATALOG = [
   { id: "gift_crown",     emoji: "👑", kind: "hat",  ko: "무지개 왕관",   vi: "Vương miện cầu vồng" },
   { id: "gift_unicorn",   emoji: "🦄", kind: "hat",  ko: "유니콘 뿔",     vi: "Sừng kỳ lân" },
   { id: "gift_ribbon",    emoji: "🎀", kind: "hat",  ko: "반짝 핑크리본", vi: "Nơ hồng lấp lánh" },
+  { id: "gift_wand",      emoji: "🪄", kind: "hold", ko: "별빛 요술봉",   vi: "Đũa phép ngôi sao" },
+  { id: "gift_puppy",     emoji: "🐶", kind: "hold", ko: "아기 강아지",   vi: "Cún con dễ thương" },
+  { id: "gift_guitar",    emoji: "🎸", kind: "hold", ko: "핑크 기타",     vi: "Đàn guitar hồng" },
   { id: "gift_shades",    emoji: "🕶️", kind: "hat",  ko: "스타 선글라스", vi: "Kính râm ngôi sao" },
-  { id: "gift_wizard",    emoji: "🎩", kind: "hat",  ko: "마법사 모자",   vi: "Mũ phù thủy" },
-  { id: "gift_flower",    emoji: "🌺", kind: "hat",  ko: "꽃 머리핀",     vi: "Kẹp hoa xinh" },
-  { id: "gift_cat",       emoji: "🐱", kind: "toy",  ko: "아기 고양이",   vi: "Mèo con dễ thương" },
-  { id: "gift_octo",      emoji: "🐙", kind: "toy",  ko: "아기 문어 펫",  vi: "Bạch tuộc nhí" },
-  { id: "gift_cupcake",   emoji: "🧁", kind: "food", ko: "별빛 컵케이크", vi: "Bánh cupcake sao" },
-  { id: "gift_icecream",  emoji: "🍨", kind: "food", ko: "무지개 빙수",   vi: "Kem cầu vồng" },
+  { id: "gift_cat",       emoji: "🐱", kind: "hold", ko: "아기 고양이",   vi: "Mèo con dễ thương" },
+  { id: "gift_octo",      emoji: "🐙", kind: "hold", ko: "아기 문어 펫",  vi: "Bạch tuộc nhí" },
+  { id: "gift_icecream",  emoji: "🍨", kind: "food", ing: "icecream", ko: "무지개 빙수", vi: "Kem cầu vồng" },
 ];
 
-// 🏠 4개 방 기본 소품 (모든 소품 드래그·먹기·쓰기·치료·발음 100% 가능!)
+// 🏠 4개 방 기본 소품 (3칸 광폭 아파트 house는 x: 0~100%가 전체 2400px 폭에 매핑!)
 export const ROOM_ITEMS_TEMPLATE = {
   house: [
-    { id: "h_donut",   emoji: "🍩", kind: "food", ko: "도넛",     vi: "Bánh donut",  x: 19, y: 47 },
-    { id: "h_apple",   emoji: "🍎", kind: "food", ko: "사과",     vi: "Quả táo",     x: 24, y: 47 },
-    { id: "h_milk",    emoji: "🥛", kind: "food", ko: "우유",     vi: "Sữa tươi",    x: 29, y: 47 },
-    { id: "h_cake",    emoji: "🍰", kind: "food", ko: "케이크",   vi: "Bánh kem",    x: 34, y: 47 },
-    { id: "h_bear",    emoji: "🧸", kind: "toy",  ko: "곰인형",   vi: "Gấu bông",    x: 68, y: 55 },
-    { id: "h_duck",    emoji: "🐥", kind: "toy",  ko: "노란 오리", vi: "Vịt vàng",    x: 84, y: 55 },
-    { id: "h_crown",   emoji: "👑", kind: "hat",  ko: "왕관",     vi: "Vương miện",  x: 49, y: 56 },
-    { id: "h_soap",    emoji: "🫧", kind: "toy",  ko: "비눗방울", vi: "Bong bóng",   x: 89, y: 56 },
+    // Zone 1 (0~33% 거실·그림방): 물뿌리개, 아기젖병, 곰인형, 핑크가방, 기타, 강아지!
+    { id: "h_water",   emoji: "🚿", kind: "water", ko: "물뿌리개",   vi: "Bình tưới cây",  x: 6,  y: 62 },
+    { id: "h_bottle",  emoji: "🍼", kind: "hold",  ko: "아기 젖병",  vi: "Bình sữa",       x: 11, y: 65 },
+    { id: "h_puppy",   emoji: "🐶", kind: "hold",  ko: "강아지",     vi: "Chú cún",        x: 14, y: 74 },
+    { id: "h_bag",     emoji: "👜", kind: "hold",  ko: "공주 가방",  vi: "Túi xách xinh",  x: 24, y: 65 },
+    { id: "h_guitar",  emoji: "🎸", kind: "hold",  ko: "기타",       vi: "Đàn guitar",     x: 29, y: 62 },
+    // Zone 2 (33~67% 마법 주방 — 8종 비밀 레시피 재료 전부 배치!):
+    { id: "h_bread",   emoji: "🍞", kind: "food", ing: "bread",      ko: "식빵",       vi: "Bánh mì",        x: 41, y: 49 },
+    { id: "h_straw",   emoji: "🍓", kind: "food", ing: "strawberry", ko: "딸기",       vi: "Quả dâu tây",    x: 44, y: 49 },
+    { id: "h_milk",    emoji: "🥛", kind: "food", ing: "milk",       ko: "우유",       vi: "Sữa tươi",       x: 47, y: 49 },
+    { id: "h_choco",   emoji: "🍫", kind: "food", ing: "choco",      ko: "초콜릿",     vi: "Socola",         x: 50, y: 49 },
+    { id: "h_cheese",  emoji: "🧀", kind: "food", ing: "cheese",     ko: "치즈",       vi: "Phô mai",        x: 53, y: 49 },
+    { id: "h_egg",     emoji: "🥚", kind: "food", ing: "egg",        ko: "계란",       vi: "Quả trứng",      x: 56, y: 49 },
+    { id: "h_rice",    emoji: "🍚", kind: "food", ing: "rice",       ko: "흰밥",       vi: "Cơm trắng",      x: 59, y: 49 },
+    { id: "h_fish",    emoji: "🐟", kind: "food", ing: "fish",       ko: "생선",       vi: "Con cá",         x: 62, y: 49 },
+    { id: "h_melon",   emoji: "🍉", kind: "food", ing: "watermelon", ko: "수박",       vi: "Dưa hấu",        x: 42, y: 60 },
+    { id: "h_donut",   emoji: "🍩", kind: "food", ing: "donut",      ko: "도넛",       vi: "Bánh donut",     x: 46, y: 60 },
+    { id: "h_ice",     emoji: "🍦", kind: "food", ing: "icecream",   ko: "아이스크림", vi: "Kem ốc quế",     x: 63, y: 60 },
+    // Zone 3 (67~100% 침실·드레스옷장·욕실): 전신 의상 4종 + 왕관 + 오리 + 칫솔!
+    { id: "h_dress",   emoji: "👗", kind: "outfit", outfitId: "dress",    outfitColor: "#f472b6", ko: "공주 드레스", vi: "Váy công chúa",  x: 69, y: 45 },
+    { id: "h_mermaid", emoji: "🧜‍♀️", kind: "outfit", outfitId: "mermaid",  outfitColor: "#fb7185", ko: "인어 꼬리옷", vi: "Đuôi tiên cá",   x: 72, y: 45 },
+    { id: "h_pajama",  emoji: "🩱", kind: "outfit", outfitId: "overalls", outfitColor: "#a855f7", ko: "별빛 파자마", vi: "Đồ ngủ ngôi sao", x: 69, y: 56 },
+    { id: "h_vetcoat", emoji: "🥼", kind: "outfit", outfitId: "vet",      outfitColor: "#38bdf8", ko: "의사 가운",   vi: "Áo bác sĩ",      x: 72, y: 56 },
+    { id: "h_crown",   emoji: "👑", kind: "hat",   ko: "공주 왕관",  vi: "Vương miện",     x: 80, y: 56 },
+    { id: "h_bear",    emoji: "🧸", kind: "hold",  ko: "곰인형",     vi: "Gấu bông",       x: 83, y: 56 },
+    { id: "h_duck",    emoji: "🐥", kind: "hold",  ko: "노란 오리",  vi: "Vịt vàng",       x: 91, y: 55 },
+    { id: "h_brush",   emoji: "🪥", kind: "hold",  ko: "칫솔",       vi: "Bàn chải răng",  x: 95, y: 50 },
   ],
   aquarium: [
-    { id: "a_bandage", emoji: "🩹", kind: "tool", ko: "반창고",   vi: "Băng cá nhân", x: 56, y: 36, healKey: "bandage" },
-    { id: "a_steth",   emoji: "🩺", kind: "tool", ko: "청진기",   vi: "Ống nghe",     x: 64, y: 36, healKey: "steth" },
-    { id: "a_med",     emoji: "💊", kind: "tool", ko: "알약",     vi: "Viên thuốc",   x: 72, y: 36, healKey: "med" },
-    { id: "a_fishfd",  emoji: "🐟", kind: "food", ko: "물고기 간식", vi: "Cá ngon",   x: 49, y: 56, healKey: "fish" },
-    { id: "a_goggles", emoji: "🤿", kind: "hat",  ko: "물안경",   vi: "Kính lặn",     x: 56, y: 60 },
-    { id: "a_mask",    emoji: "😷", kind: "hat",  ko: "의사 마스크", vi: "Khẩu trang", x: 40, y: 40 },
-    { id: "a_octo",    emoji: "🐙", kind: "pet",  ko: "문어",     vi: "Bạch tuộc",    x: 68, y: 58 },
-    { id: "a_puffer",  emoji: "🐡", kind: "pet",  ko: "복어",     vi: "Cá nóc",       x: 76, y: 58 },
-    { id: "a_otter",   emoji: "🦦", kind: "pet",  ko: "수달",     vi: "Rái cá",       x: 11, y: 55 },
+    { id: "a_bandage", emoji: "🩹", kind: "tool", ko: "반창고",      vi: "Băng cá nhân", x: 56, y: 36, healKey: "bandage" },
+    { id: "a_steth",   emoji: "🩺", kind: "tool", ko: "청진기",      vi: "Ống nghe",     x: 64, y: 36, healKey: "steth" },
+    { id: "a_med",     emoji: "💊", kind: "tool", ko: "알약",        vi: "Viên thuốc",   x: 72, y: 36, healKey: "med" },
+    { id: "a_fishfd",  emoji: "🐟", kind: "food", ing: "fish", ko: "물고기 간식", vi: "Cá ngon", x: 49, y: 56, healKey: "fish" },
+    { id: "a_goggles", emoji: "🤿", kind: "hat",  ko: "물안경",      vi: "Kính lặn",     x: 56, y: 60 },
+    { id: "a_mask",    emoji: "😷", kind: "hat",  ko: "의사 마스크", vi: "Khẩu trang",   x: 40, y: 40 },
+    { id: "a_octo",    emoji: "🐙", kind: "hold", ko: "문어",        vi: "Bạch tuộc",    x: 68, y: 58 },
+    { id: "a_puffer",  emoji: "🐡", kind: "hold", ko: "복어",        vi: "Cá nóc",       x: 76, y: 58 },
+    { id: "a_otter",   emoji: "🦦", kind: "hold", ko: "수달",        vi: "Rái cá",       x: 11, y: 55 },
   ],
   bakery: [
-    { id: "b_s1",      emoji: "🍓", kind: "food", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 16, y: 42 },
-    { id: "b_s2",      emoji: "🍓", kind: "food", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 23, y: 42 },
-    { id: "b_s3",      emoji: "🍓", kind: "food", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 30, y: 42 },
-    { id: "b_d1",      emoji: "🍩", kind: "food", foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 15, y: 53 },
-    { id: "b_d2",      emoji: "🍩", kind: "food", foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 21, y: 53 },
-    { id: "b_d3",      emoji: "🍩", kind: "food", foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 27, y: 53 },
-    { id: "b_d4",      emoji: "🍩", kind: "food", foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 33, y: 53 },
-    { id: "b_c1",      emoji: "🧁", kind: "food", foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 43, y: 53 },
-    { id: "b_c2",      emoji: "🧁", kind: "food", foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 50, y: 53 },
-    { id: "b_c3",      emoji: "🧁", kind: "food", foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 56, y: 53 },
-    { id: "b_ice",     emoji: "🍦", kind: "food", foodType: "icecream",   ko: "아이스크림", vi: "Kem ốc quế",   x: 74, y: 55 },
-    { id: "b_boba",    emoji: "🧋", kind: "food", foodType: "boba",       ko: "버블티",     vi: "Trà sữa",      x: 82, y: 55 },
+    { id: "b_s1",      emoji: "🍓", kind: "food", ing: "strawberry", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 16, y: 42 },
+    { id: "b_s2",      emoji: "🍓", kind: "food", ing: "strawberry", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 23, y: 42 },
+    { id: "b_s3",      emoji: "🍓", kind: "food", ing: "strawberry", foodType: "strawberry", ko: "딸기",       vi: "Quả dâu tây",  x: 30, y: 42 },
+    { id: "b_d1",      emoji: "🍩", kind: "food", ing: "donut",      foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 15, y: 53 },
+    { id: "b_d2",      emoji: "🍩", kind: "food", ing: "donut",      foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 21, y: 53 },
+    { id: "b_d3",      emoji: "🍩", kind: "food", ing: "donut",      foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 27, y: 53 },
+    { id: "b_d4",      emoji: "🍩", kind: "food", ing: "donut",      foodType: "donut",      ko: "도넛",       vi: "Bánh donut",   x: 33, y: 53 },
+    { id: "b_c1",      emoji: "🧁", kind: "food", ing: "cupcake",    foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 43, y: 53 },
+    { id: "b_c2",      emoji: "🧁", kind: "food", ing: "cupcake",    foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 50, y: 53 },
+    { id: "b_c3",      emoji: "🧁", kind: "food", ing: "cupcake",    foodType: "cupcake",    ko: "컵케이크",   vi: "Bánh cupcake", x: 56, y: 53 },
+    { id: "b_ice",     emoji: "🍦", kind: "food", ing: "icecream",   foodType: "icecream",   ko: "아이스크림", vi: "Kem ốc quế",   x: 74, y: 55 },
+    { id: "b_boba",    emoji: "🧋", kind: "food", ing: "boba",       foodType: "boba",       ko: "버블티",     vi: "Trà sữa",      x: 82, y: 55 },
     { id: "b_chef",    emoji: "👨‍🍳", kind: "hat", ko: "요리사 모자", vi: "Mũ đầu bếp",  x: 89, y: 52 },
   ],
   salon: [
-    { id: "s_ribbon",  emoji: "🎀", kind: "hat",  ko: "분홍 리본",   vi: "Nơ hồng",       x: 14, y: 40 },
-    { id: "s_crown",   emoji: "👑", kind: "hat",  ko: "공주 왕관",   vi: "Vương miện",    x: 23, y: 40 },
-    { id: "s_uni",     emoji: "🦄", kind: "hat",  ko: "유니콘 뿔",   vi: "Sừng kỳ lân",   x: 32, y: 40 },
-    { id: "s_glasses", emoji: "🕶️", kind: "hat",  ko: "선글라스",    vi: "Kính râm",      x: 14, y: 53 },
-    { id: "s_flower",  emoji: "🌸", kind: "hat",  ko: "벚꽃 핀",     vi: "Hoa anh đào",   x: 23, y: 53 },
-    { id: "s_hat",     emoji: "👒", kind: "hat",  ko: "밀짚모자",    vi: "Mũ cói",        x: 32, y: 53 },
-    { id: "s_mirror",  emoji: "🪞", kind: "toy",  ko: "손거울",      vi: "Gương cầm tay", x: 65, y: 56 },
-    { id: "s_comb",    emoji: "🪮", kind: "toy",  ko: "머리빗",      vi: "Lược chải tóc", x: 72, y: 56 },
-    { id: "s_lip",     emoji: "💄", kind: "toy",  ko: "립스틱",      vi: "Son môi",       x: 80, y: 56 },
-    { id: "s_perfume", emoji: "🧴", kind: "toy",  ko: "향수",        vi: "Nước hoa",      x: 88, y: 56 },
+    { id: "s_ribbon",  emoji: "🎀", kind: "hat",    ko: "분홍 리본",   vi: "Nơ hồng",       x: 14, y: 40 },
+    { id: "s_crown",   emoji: "👑", kind: "hat",    ko: "공주 왕관",   vi: "Vương miện",    x: 23, y: 40 },
+    { id: "s_uni",     emoji: "🦄", kind: "hat",    ko: "유니콘 뿔",   vi: "Sừng kỳ lân",   x: 32, y: 40 },
+    { id: "s_glasses", emoji: "🕶️", kind: "hat",    ko: "선글라스",    vi: "Kính râm",      x: 14, y: 53 },
+    { id: "s_flower",  emoji: "🌸", kind: "hat",    ko: "벚꽃 핀",     vi: "Hoa anh đào",   x: 23, y: 53 },
+    { id: "s_hat",     emoji: "👒", kind: "hat",    ko: "밀짚모자",    vi: "Mũ cói",        x: 32, y: 53 },
+    { id: "s_dress",   emoji: "👗", kind: "outfit", outfitId: "dress",   outfitColor: "#ec4899", ko: "핑크 드레스", vi: "Váy hồng",     x: 56, y: 50 },
+    { id: "s_merm",    emoji: "🧜‍♀️", kind: "outfit", outfitId: "mermaid", outfitColor: "#38bdf8", ko: "바다 인어옷", vi: "Đuôi tiên cá", x: 64, y: 50 },
+    { id: "s_mirror",  emoji: "🪞", kind: "hold",   ko: "손거울",      vi: "Gương cầm tay", x: 72, y: 56 },
+    { id: "s_comb",    emoji: "🪮", kind: "hold",   ko: "머리빗",      vi: "Lược chải tóc", x: 80, y: 56 },
+    { id: "s_lip",     emoji: "💄", kind: "hold",   ko: "립스틱",      vi: "Son môi",       x: 88, y: 56 },
   ],
 };
 
-// 🍩 베이커리 숫자·덧셈 주문 리스트 (아이 눈높이 1~4개!)
 export const BAKERY_ORDERS = [
   { foodType: "donut",      emoji: "🍩", count: 2, ko: "도넛 2개 주세요!",     vi: "Cho mình 2 bánh donut nhé!" },
   { foodType: "strawberry", emoji: "🍓", count: 3, ko: "딸기 3개 주세요!",     vi: "Cho mình 3 quả dâu tây nhé!" },
@@ -301,7 +347,6 @@ export const BAKERY_ORDERS = [
   { foodType: "donut",      emoji: "🍩", count: 4, ko: "도넛 4개 주세요!",     vi: "Cho mình 4 bánh donut nhé!" },
 ];
 
-// 🐬 아쿠아리움 동물병원 치료 미션 (단어 + 도구 짝짓기!)
 export const VET_PATIENTS = [
   { id: "vp_octo",   emoji: "🐙", needKey: "bandage", needEmoji: "🩹", ko: "문어",   vi: "Bạch tuộc",  askKo: "문어가 반창고가 필요해요!", askVi: "Bạch tuộc cần băng cá nhân!" },
   { id: "vp_seal",   emoji: "🦭", needKey: "steth",   needEmoji: "🩺", ko: "물개",   vi: "Hải cẩu",    askKo: "물개 심장 소리를 들어요!",  askVi: "Nghe tim cho hải cẩu nào!" },
@@ -309,7 +354,6 @@ export const VET_PATIENTS = [
   { id: "vp_puffer", emoji: "🐡", needKey: "med",     needEmoji: "💊", ko: "복어",   vi: "Cá nóc",     askKo: "복어가 약이 필요해요!",     askVi: "Cá nóc cần uống thuốc!" },
 ];
 
-// 🎨 매직 색칠 이젤 색상 팔레트 (한·베 원어민 색상 학습!)
 export const COLOR_PALETTE = [
   { hex: "#ef4444", ko: "빨강", vi: "Đỏ" },
   { hex: "#fb923c", ko: "주황", vi: "Cam" },
@@ -323,7 +367,6 @@ export const COLOR_PALETTE = [
   { hex: "#ffffff", ko: "하양", vi: "Trắng" },
 ];
 
-// 📝 무지개 글자 칠판 따라쓰기 (ㄱㄴㄷ + 123 + ABC!)
 export const TRACE_GLYPHS = [
   { ch: "ㄱ", ko: "기역! 구름!", vi: "Chữ Gi-yơc" },
   { ch: "ㄴ", ko: "니은! 나비!", vi: "Chữ Ni-ưn" },

@@ -238,6 +238,21 @@ html, body, #app {
 .map-big-play:active { transform: scale(0.94); }
 .play-tri { font-size: 18px; }
 
+.map-ar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #a855f7, #7e22ce);
+  color: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 4px var(--ink), 0 8px 18px rgba(0, 0, 0, 0.28);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
 .map-gift-btn {
   display: inline-flex;
   align-items: center;
@@ -285,12 +300,22 @@ html, body, #app {
   align-items: center;
   pointer-events: none;
 }
+.room-hud .toca-circle {
+  min-width: 36px;
+  height: 36px;
+  font-size: 15px;
+  border-width: 3px;
+}
+.room-hud .toca-circle.pill-wide {
+  font-size: 11.5px;
+  padding: 0 9px;
+}
 .hud-left, .hud-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   pointer-events: auto;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .toca-circle {
@@ -314,48 +339,50 @@ html, body, #app {
 .toca-circle.orange { background: #fb923c; color: #fff; }
 .toca-circle.pink   { background: #f472b6; color: #fff; }
 .toca-circle.blue   { background: #38bdf8; color: #fff; }
+.toca-circle.green  { background: #22c55e; color: #fff; }
+.toca-circle.purple { background: #a855f7; color: #fff; }
 .toca-circle.amber  { background: #facc15; color: var(--ink); }
 .toca-circle.pill-wide { font-size: 12.5px; padding: 0 12px; }
 
-.room-title-pill {
+.zone-nav {
+  display: inline-flex;
+  gap: 4px;
   background: rgba(255, 255, 255, 0.94);
-  color: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13.5px;
-  font-weight: 900;
-  box-shadow: var(--pill-shadow);
-}
-
-.room-jump-pills {
-  display: flex;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.88);
   border: 3px solid var(--ink);
   border-radius: 999px;
   padding: 3px 6px;
 }
-.jump-btn {
-  width: 34px;
-  height: 34px;
+.zone-nav button {
   border: none;
-  border-radius: 50%;
-  background: transparent;
-  font-size: 20px;
+  border-radius: 999px;
+  background: #fef08a;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 10px;
   cursor: pointer;
 }
-.jump-btn:hover { background: #fef08a; }
+.zone-nav button:active { background: #fb923c; color: #fff; }
 
-/* ==========================================================================
-   🛋️ ROOM STAGE & INTERACTIVE FURNITURE
-   ========================================================================== */
-.room-stage {
+.room-scroll {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.room-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+}
+.room-stage.wide-apt {
+  width: max(2200px, 240vw);
 }
 
 .room-bg {
@@ -1056,8 +1083,176 @@ html, body, #app {
 }
 .boca-btn.green { background: #22c55e; color: #fff; }
 .boca-btn.amber { background: #facc15; color: var(--ink); }
+.boca-btn.pink  { background: #f472b6; color: #fff; }
+
+/* ==========================================================================
+   🏠 V2 WIDE 3-ZONE APARTMENT FURNITURE & GIMMICKS
+   ========================================================================== */
+.room-title-pill {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: var(--pill-shadow);
+}
+.room-jump-pills {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+.jump-btn { width: 32px; height: 32px; border: none; border-radius: 50%; background: transparent; font-size: 18px; cursor: pointer; }
+.jump-btn:hover { background: #fef08a; }
+
+/* Zone 1 (0..33%) */
+.fn-plant { left: 2%; top: 38%; width: 5.5%; height: 22%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.plant-bloom { font-size: 32px; animation: floatBob 2.2s ease-in-out infinite; margin-bottom: -8px; }
+.plant-pot { font-size: 40px; }
+.fn-w-frame { left: 7.5%; top: 13%; width: 6.5%; height: 21%; background: #fff; border: 6px solid #f59e0b; box-shadow: 0 0 0 3px var(--ink); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.fn-w-lamp { left: 16%; top: 10%; width: 50px; height: 50px; border-radius: 50%; background: #fef08a; border: 4px solid var(--ink); font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.fn-w-tv { left: 20.5%; top: 16%; width: 8.5%; height: 24%; background: #1e293b; border: 6px solid var(--ink); border-radius: 18px; color: #fff; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.tv-ch1 { display: flex; flex-direction: column; align-items: center; color: #fef08a; }
+.tv-kko { height: 58px; width: auto; }
+.tv-ch2 { color: #7dd3fc; font-size: 20px; }
+.tv-ch3 { color: #f9a8d4; font-size: 20px; }
+.fn-w-easel { left: 21%; top: 43%; width: 4.5%; height: 19%; background: #fff; border: 4px solid #b45309; box-shadow: 0 0 0 3px var(--ink); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.fn-w-board { left: 26.5%; top: 43%; width: 5.5%; height: 19%; background: #14532d; border: 5px solid #d97706; box-shadow: 0 0 0 3px var(--ink); border-radius: 12px; color: #fef08a; font-size: 16px; font-weight: 900; }
+
+/* Zone 2 (33..67% Kitchen) */
+.fn-w-fridge { left: 34.5%; top: 24%; width: 5.2%; height: 40%; background: #e0f2fe; border: 4.5px solid var(--ink); border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.fn-w-fridge.open { background: #fff; box-shadow: inset 0 0 16px #7dd3fc; }
+.fn-pot { left: 46%; top: 24%; width: 7.5%; height: 22%; background: linear-gradient(180deg, #fef08a, #fb923c); border: 4.5px solid var(--ink); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 0 rgba(0,0,0,0.2); animation: floatBob 2.8s ease-in-out infinite; }
+.pot-slots { background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+.pot-body { font-size: 40px; }
+.fn-recipe-btn { left: 55.5%; top: 26%; width: 5.5%; height: 17%; background: #fff1f2; border: 4px solid #e11d48; box-shadow: 0 0 0 3px var(--ink); border-radius: 16px; font-size: 26px; font-weight: 900; color: #e11d48; }
+.fn-recipe-btn small { display: block; font-size: 11px; }
+
+/* Zone 3 (67..100% Bedroom & Bathroom) */
+.fn-w-bed { left: 75.5%; top: 44%; width: 11.5%; height: 21%; background: #f472b6; border: 4.5px solid var(--ink); border-radius: 20px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; pointer-events: none; }
+.fn-w-shower { left: 89.5%; top: 18%; width: 5%; height: 26%; display: flex; flex-direction: column; align-items: center; }
+.shower-head { font-size: 38px; background: #fff; border: 3.5px solid var(--ink); border-radius: 50%; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; }
+.shower-stream { font-size: 20px; line-height: 1.1; animation: floatBob 0.5s ease-in-out infinite; }
+.fn-w-tub { left: 88.2%; top: 45%; width: 7.4%; height: 20%; background: #fff; border: 4.5px solid var(--ink); border-radius: 18px 18px 42px 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.fn-w-toilet { left: 96%; top: 51%; width: 3.3%; height: 16%; font-size: 36px; background: #fff; border: 4px solid var(--ink); border-radius: 16px; }
+
+/* Placed Home Designer Furniture */
+.placed-furn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  cursor: grab;
+  touch-action: none;
+}
+.placed-furn svg { width: 100%; height: auto; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.22)); pointer-events: none; }
+.furn-del {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: #fb7185;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  opacity: 0.78;
+}
+.furn-del:hover { opacity: 1; transform: scale(1.15); }
+
+/* Held prop right in character's hand! */
+.held-prop {
+  position: absolute;
+  right: -12px;
+  bottom: 18%;
+  font-size: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 4;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+  animation: floatBob 2s ease-in-out infinite;
+}
+
+.tray-add-face { border-color: #f472b6 !important; background: #fdf2f8 !important; }
+
+/* 🛋️ Home Designer Furniture Drawer */
+.furn-drawer {
+  position: fixed;
+  top: 62px;
+  right: 12px;
+  width: min(92vw, 410px);
+  max-height: 62dvh;
+  z-index: 55;
+  background: rgba(255, 255, 255, 0.97);
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  overflow-y: auto;
+}
+.furn-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+.furn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.furn-card {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 16px;
+  padding: 6px; cursor: pointer; font-size: 11px; font-weight: 900; color: var(--ink);
+}
+.furn-card:hover { border-color: #f472b6; background: #fdf2f8; }
+.furn-svg-mini svg { width: 72px; height: 48px; }
+
+/* 📖 Recipe Book Grid */
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; }
+.recipe-card { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 18px; padding: 10px 8px; text-align: center; }
+.recipe-card.found { background: #fef9c3; border-color: #f59e0b; }
+.recipe-pair { font-size: 18px; font-weight: 900; }
+.recipe-out { font-size: 38px; margin: 4px 0; }
+.recipe-name { font-size: 12px; font-weight: 900; color: var(--ink); }
+
+/* 📸 Real Camera Face-Doll Studio */
+.fd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+.fd-cam-col, .fd-preview-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fd-cam-frame { position: relative; width: 210px; height: 210px; border-radius: 50%; overflow: hidden; border: 5px solid var(--ink); background: #0f172a; }
+.fd-cam-frame video, .fd-cam-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.fd-cam-frame img { transform: none; }
+.fd-face-guide { position: absolute; inset: 16px; border: 3px dashed #fde047; border-radius: 50%; pointer-events: none; }
+.fd-cam-btns { display: flex; gap: 8px; }
+.fd-hint { font-size: 11.5px; font-weight: 800; color: #475569; text-align: center; }
+.fd-doll-preview { background: #f3e8ff; border: 4px solid var(--ink); border-radius: 22px; padding: 8px 24px; }
+.fd-doll-preview svg { width: 110px; height: auto; }
+.fd-name-input { width: 180px; text-align: center; padding: 6px 10px; border-radius: 999px; border: 3px solid var(--ink); font-size: 14px; font-weight: 900; }
+
+/* 📸 PART B: Fullscreen Live Camera AR Kkoryong Studio */
+.ar-host { position: fixed; inset: 0; z-index: 90; background: #0f172a; }
+.ar-shell { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.ar-hidden-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ar-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.ar-top { position: absolute; top: 12px; left: 14px; right: 14px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ar-top-right { display: flex; align-items: center; gap: 8px; }
+.ar-score-pill { background: rgba(15, 23, 42, 0.85); color: #fef08a; border: 3px solid #facc15; border-radius: 999px; padding: 7px 18px; font-size: 15px; font-weight: 900; }
+.ar-pet-bar { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; gap: 8px; }
+.ar-pet-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: rgba(255, 255, 255, 0.9); border: 3.5px solid var(--ink); border-radius: 18px;
+  padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 900; color: var(--ink);
+}
+.ar-pet-btn.active { background: #fef08a; border-color: #f472b6; transform: scale(1.08); }
+.ar-pet-btn img { height: 42px; width: auto; }
+.ar-action-bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; flex-wrap: nowrap; }
+.ar-act-btn {
+  background: rgba(255, 255, 255, 0.94); border: 3.5px solid var(--ink); border-radius: 999px;
+  padding: 10px 18px; font-size: 14.5px; font-weight: 900; color: var(--ink); cursor: pointer;
+  white-space: nowrap; box-shadow: var(--pill-shadow);
+}
+.ar-act-btn:active { transform: scale(0.93); background: #fef08a; }
 
 @media (max-width: 720px) {
   .room-title-pill { display: none; }
-  .custom-grid { grid-template-columns: 1fr; }
+  .custom-grid, .fd-grid { grid-template-columns: 1fr; }
 }

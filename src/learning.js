@@ -5,7 +5,7 @@
 // 3) ✨ 캐릭터 꾸미기 (머리·색·옷·악세서리·표정 무한 커스텀!)
 // ============================================================================
 
-import { COLOR_PALETTE, TRACE_GLYPHS } from "./data.js";
+import { COLOR_PALETTE, TRACE_GLYPHS, SECRET_RECIPES } from "./data.js";
 import { renderHumanSvg } from "./rooms_svg.js";
 
 const COLORING_TEMPLATES = [
@@ -303,4 +303,42 @@ export function openCustomizerModal({ container, humanChars, audio, uiText, onUp
 
   container.classList.remove("hidden");
   render();
+}
+
+// 📖 4) 비밀 요리 레시피 도감 모달 (냄비에 재료 2개 합쳐서 8종 요리 발견!)
+const ING_EMOJI = {
+  bread: "🍞", strawberry: "🍓", milk: "🥛", choco: "🍫",
+  cheese: "🧀", egg: "🥚", rice: "🍚", fish: "🐟",
+  watermelon: "🍉", donut: "🍩", icecream: "🍦",
+};
+
+export function openRecipeBookModal({ container, foundIds, audio }) {
+  container.classList.remove("hidden");
+  container.innerHTML = `
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2>📖 비밀 요리 레시피 (${foundIds.length} / ${SECRET_RECIPES.length}) · Công Thức Bí Mật</h2>
+        <button type="button" class="modal-x" id="rb-close">✕</button>
+      </div>
+      <p style="font-size:13px;font-weight:800;color:#475569;margin-bottom:10px;text-align:center;">
+        🍳 주방 냄비에 아래 재료 2개를 넣으면 마법 요리가 뿅! (선물도 터져요 🎁)
+      </p>
+      <div class="recipe-grid">
+        ${SECRET_RECIPES.map((r) => {
+          const found = foundIds.includes(r.id);
+          return `
+            <div class="recipe-card ${found ? "found" : ""}">
+              <div class="recipe-pair">${ING_EMOJI[r.pair[0]]} + ${ING_EMOJI[r.pair[1]]} =</div>
+              <div class="recipe-out">${found ? r.emoji : "❓"}</div>
+              <div class="recipe-name">${found ? `${r.ko}<br><small>${r.vi}</small>` : "비밀 요리!"}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+  container.querySelector("#rb-close").addEventListener("click", () => {
+    audio.click();
+    container.classList.add("hidden");
+  });
 }
