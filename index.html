@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🐉✨ 꼬룡이 보카 월드 · Thế Giới Kkoryong Boca</title>
+  <meta name="description" content="꼬룡이 4형제와 함께하는 토카보카 스타일 무료 인형놀이 & 한·베 유아학습 월드!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freepark707-web.github.io/kkoryong-boca-world/" />
+  <meta property="og:title" content="🐉✨ 꼬룡이 보카 월드 · Thế Giới Kkoryong Boca" />
+  <meta property="og:description" content="100% 무료 토카보카 스타일 인형놀이 + 한·베 단어·숫자·색칠·글자 자연학습!" />
+  <meta property="og:image" content="https://freepark707-web.github.io/kkoryong-boca-world/assets/kkoryong.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/kkoryong.png" />
+  <link rel="apple-touch-icon" href="assets/kkoryong.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#38bdf8" />
+  <link rel="stylesheet" href="styles.css?v=1.0.0" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ================================================================== -->
+    <!-- 🌍 VIEW 1: TOCA BOCA STYLE FLOATING ISLAND WORLD MAP               -->
+    <!-- ================================================================== -->
+    <section id="world-map-view" class="world-map-view">
+      <!-- Top-Right Toca Floating Controls -->
+      <div class="map-top-bar">
+        <button id="btn-map-lang" class="toca-circle pill-wide" type="button">🇰🇷+🇻🇳</button>
+        <button id="btn-map-bgm" class="toca-circle" type="button" title="배경음악">🎵</button>
+      </div>
+
+      <!-- Animated Sky Clouds, Rainbow & Hot-Air Balloon -->
+      <div class="sky-cloud c1">☁️</div>
+      <div class="sky-cloud c2">☁️</div>
+      <div class="sky-cloud c3">☁️</div>
+      <div class="sky-balloon">🎈</div>
+
+      <!-- Center Floating Round Green Island with 4 Interactive Buildings! -->
+      <div class="island-stage">
+        <div class="island-rainbow"></div>
+        <div class="island-earth">
+          <!-- 4 Interactive Themed Buildings on the Island -->
+          <button type="button" class="map-bldg bldg-house" data-enter-room="house">
+            <span class="bldg-icon">🏡</span>
+            <span class="bldg-tag" data-room-label="house">꼬룡이네 집</span>
+          </button>
+
+          <button type="button" class="map-bldg bldg-aquarium" data-enter-room="aquarium">
+            <span class="bldg-icon">🐬</span>
+            <span class="bldg-tag" data-room-label="aquarium">아쿠아리움 병원</span>
+          </button>
+
+          <button type="button" class="map-bldg bldg-bakery" data-enter-room="bakery">
+            <span class="bldg-icon">🍩</span>
+            <span class="bldg-tag" data-room-label="bakery">뚱룡이 베이커리</span>
+          </button>
+
+          <button type="button" class="map-bldg bldg-salon" data-enter-room="salon">
+            <span class="bldg-icon">🎀</span>
+            <span class="bldg-tag" data-room-label="salon">귀룡이 뷰티살롱</span>
+          </button>
+
+          <!-- Official Untouched Kkoryong 4 Brothers Squad Greeting on the Island! -->
+          <div class="map-brothers-squad">
+            <img src="assets/naryong.png" alt="나룡이" />
+            <img src="assets/ttungryong.png" alt="뚱룡이" />
+            <img src="assets/kkoryong.png" alt="꼬룡이" />
+            <img src="assets/gwiryeong.png" alt="귀룡이" />
+          </div>
+        </div>
+
+        <!-- Big Vibrant Toca-Style Center Title Logo -->
+        <div class="world-logo-wrap">
+          <div class="world-logo-kicker">🐉 KKORYONG BOCA</div>
+          <h1 class="world-logo-main">
+            <span class="l1">W</span><span class="l2">O</span><span class="l3">R</span><span class="l4">L</span><span class="l5">D</span>
+          </h1>
+          <div id="map-sub-label" class="world-logo-sub">Thế Giới Kkoryong Boca</div>
+        </div>
+
+        <!-- Big Play Button + Daily Free Gift Button! -->
+        <div class="map-cta-row">
+          <button id="btn-map-play" class="map-big-play" type="button">
+            <span class="play-tri">▶</span>
+            <span id="map-play-label">놀러가기!</span>
+          </button>
+          <button id="btn-map-gift" class="map-gift-btn" type="button">
+            <span class="gift-bounce">🎁</span>
+            <span id="map-gift-label">무료 선물</span>
+            <span id="gift-count-badge" class="gift-badge">0/10</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 🏠 VIEW 2: INTERACTIVE DOLLHOUSE SANDBOX ROOM                      -->
+    <!-- ================================================================== -->
+    <section id="room-view" class="room-view hidden">
+      <!-- Top Floating Toca HUD Bar -->
+      <header class="room-hud">
+        <div class="hud-left">
+          <button id="btn-back-map" class="toca-circle orange" type="button" title="월드맵">⬅</button>
+          <div id="room-title-pill" class="room-title-pill">아쿠아리움 병원</div>
+          <!-- 1-Tap Quick Room Jump Icons -->
+          <div class="room-jump-pills">
+            <button type="button" class="jump-btn" data-switch-room="house" title="꼬룡이네 집">🏡</button>
+            <button type="button" class="jump-btn" data-switch-room="aquarium" title="아쿠아리움 병원">🐬</button>
+            <button type="button" class="jump-btn" data-switch-room="bakery" title="뚱룡이 베이커리">🍩</button>
+            <button type="button" class="jump-btn" data-switch-room="salon" title="귀룡이 뷰티살롱">🎀</button>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-room-gift" class="toca-circle pink" type="button" title="무료 선물 열기">🎁</button>
+          <button id="btn-room-custom" class="toca-circle blue" type="button" title="캐릭터 꾸미기">👗</button>
+          <button id="btn-reset-room" class="toca-circle amber" type="button" title="방 정리">🔄</button>
+          <button id="btn-lang" class="toca-circle pill-wide" type="button">🇰🇷+🇻🇳</button>
+          <button id="btn-bgm" class="toca-circle" type="button">🎵</button>
+          <button id="btn-mute" class="toca-circle" type="button">🔊</button>
+        </div>
+      </header>
+
+      <!-- Main Interactive Dollhouse Room Canvas/SVG Stage -->
+      <main id="room-stage" class="room-stage"></main>
+
+      <!-- Bottom Collapsible Toca Character Tray -->
+      <aside id="char-tray" class="char-tray">
+        <button id="btn-tray-toggle" class="tray-toggle" type="button">▼</button>
+        <div id="tray-list" class="tray-list"></div>
+      </aside>
+    </section>
+
+    <!-- Floating Speech / Bilingual Toast -->
+    <div id="boca-toast" class="boca-toast hidden"></div>
+
+    <!-- Learning / Customizer Modal Host -->
+    <div id="modal-host" class="modal-host hidden"></div>
+  </div>
+
+  <script type="module" src="src/main.js?v=1.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "꼬룡이 보카 월드 · Kkoryong Boca World",
+  "short_name": "꼬룡이 월드",
+  "description": "꼬룡이 4형제와 함께 노는 토카보카 스타일 무료 인형놀이 & 한·베 유아학습 월드!",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#58c4f6",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "assets/kkoryong.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
