@@ -229,6 +229,7 @@ const arStudio = new KkoryongARStudio(
 
 function openARStudio() {
   audio.fanfare();
+  audio.setRoomBgm("ar");
   arStudio.open();
 }
 
@@ -293,6 +294,7 @@ function showWorldMap() {
   elMapView.classList.remove("hidden");
   syncLangUI();
   updateGiftBadges();
+  audio.setRoomBgm("map");
 }
 
 function enterRoom(roomId) {
@@ -311,7 +313,8 @@ function enterRoom(roomId) {
   renderRoomFull();
   const koName = LANG_UI.ko.rooms[roomId];
   const viName = LANG_UI.vi.rooms[roomId];
-  audio.equip();
+  audio.door();
+  audio.setRoomBgm(roomId);
   audio.speak(koName, viName);
 }
 
@@ -501,7 +504,7 @@ function bindFurnitureActions() {
       } else if (act === "register") {
         audio.ding(); spawnBurst(86, 48, "🪙", 7); showToast("🏧 띵동! 감사합니다!", "띵동! 감사합니다!", "Cảm ơn quý khách!");
       } else if (act === "dryer") {
-        audio.splash(); spawnBurst(74, 48, "✨", 8); showToast("💨 슝슝~ 예쁜 머리!", "머리 말리기 슝슝!", "Sấy tóc thật xinh!");
+        audio.dryer(); spawnBurst(74, 48, "✨", 8); showToast("💨 슝슝~ 예쁜 머리!", "머리 말리기 슝슝!", "Sấy tóc thật xinh!");
       } else if (act === "repeat-order") {
         const ord = BAKERY_ORDERS[state.orderIdx % BAKERY_ORDERS.length];
         audio.pop(); showToast(`${ord.emoji.repeat(ord.count)} ${ord.ko}`, ord.ko, ord.vi);
@@ -894,7 +897,7 @@ function handleItemDrop(itemId, xPct, yPct, clientX, clientY) {
     if (orig) { it.x = orig.x; it.y = orig.y; }
 
     if (state.potIngredients.length < 2) {
-      audio.splash();
+      audio.cook();
       spawnBurst(48, 36, "♨️", 5);
       showToast(`🍳 냄비에 ${it.emoji} 쏙! 재료 1개 더 넣어봐요!`, `${it.ko} 넣었어요! 하나 더 넣어봐요!`, `Bỏ ${it.vi} rồi! Thêm 1 món nữa!`);
       renderRoomFull();
@@ -921,7 +924,8 @@ function handleItemDrop(itemId, xPct, yPct, clientX, clientY) {
     });
     saveState();
     renderRoomFull();
-    audio.fanfare();
+    audio.cook();
+    setTimeout(() => audio.fanfare(), 350);
     spawnBurst(49, 44, dish.emoji, 8);
     spawnBurst(49, 40, "✨", 8);
     showToast(`🍳✨ 대성공! ${dish.emoji} ${dish.ko} 완성!`, `와아! ${dish.ko} 완성!`, `${dish.vi} xong rồi!`);
@@ -1101,9 +1105,11 @@ elMapLangBtn.addEventListener("click", cycleLang);
 elBgmBtn.addEventListener("click", toggleMusic);
 elMapBgmBtn.addEventListener("click", toggleMusic);
 elMuteBtn.addEventListener("click", () => {
-  audio.muted = !audio.muted;
+  audio.setMuted(!audio.muted);
   elMuteBtn.textContent = audio.muted ? "🔇" : "🔊";
 });
+if (elBgmBtn) elBgmBtn.textContent = "🎵 ON";
+if (elMapBgmBtn) elMapBgmBtn.textContent = "🎵 ON";
 elTrayToggle.addEventListener("click", () => {
   state.trayOpen = !state.trayOpen;
   audio.click();
