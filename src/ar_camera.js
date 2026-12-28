@@ -1,24 +1,21 @@
 // ============================================================================
-// 📸 PART B — 라이브 카메라 AR 꼬룡이 펫 & 케이크 먹방 놀이방!
-// - 실제 내 방 카메라 화면 위에 오리지널 꼬룡이 4형제가 살아 움직임!
-// - 간식 먹이기 · 비눗방울 터뜨리기 · 왕관 씌우기 · 하늘에서 내리는 재료 잡아 케이크 완성 -> 선물 펑!
-// - 📸 AR 기념사진 즉시 저장 + 표정 배틀 AR 바로가기!
+// 📸 PART B — 라이브 카메라 AR 꼬룡이 펫 & 케이크 먹방 (🇰🇷/🇻🇳 완전 분리!)
 // ============================================================================
 
 const AR_BROTHERS = [
-  { id: "kkoryong",   nameKo: "꼬룡이", nameVi: "Kkoryong",   asset: "assets/kkoryong.png" },
-  { id: "ttungryong", nameKo: "뚱룡이", nameVi: "Ttungryong", asset: "assets/ttungryong.png" },
-  { id: "gwiryeong",  nameKo: "귀룡이", nameVi: "Gwiryeong",  asset: "assets/gwiryeong.png" },
-  { id: "naryong",    nameKo: "나룡이", nameVi: "Naryong",    asset: "assets/naryong.png" },
+  { id: "kkoryong",   wordId: "kkoryong",   nameKo: "꼬룡이", nameVi: "Kkoryong",   asset: "assets/kkoryong.png" },
+  { id: "ttungryong", wordId: "ttungryong", nameKo: "뚱룡이", nameVi: "Ttungryong", asset: "assets/ttungryong.png" },
+  { id: "gwiryeong",  wordId: "gwiryeong",  nameKo: "귀룡이", nameVi: "Gwiryeong",  asset: "assets/gwiryeong.png" },
+  { id: "naryong",    wordId: "naryong",    nameKo: "나룡이", nameVi: "Naryong",    asset: "assets/naryong.png" },
 ];
 
 const FALLING_TREATS = [
-  { emoji: "🍩", ko: "도넛",     vi: "Bánh donut" },
-  { emoji: "🍓", ko: "딸기",     vi: "Quả dâu tây" },
-  { emoji: "🍰", ko: "케이크",   vi: "Bánh kem" },
-  { emoji: "🍦", ko: "아이스크림", vi: "Kem ốc quế" },
-  { emoji: "🍕", ko: "피자",     vi: "Bánh pizza" },
-  { emoji: "🫧", ko: "비눗방울", vi: "Bong bóng" },
+  { emoji: "🍩", wordId: "donut" },
+  { emoji: "🍓", wordId: "strawberry" },
+  { emoji: "🍰", wordId: "cake" },
+  { emoji: "🍦", wordId: "icecream" },
+  { emoji: "🍕", wordId: "pizza" },
+  { emoji: "🫧", wordId: "soap" },
 ];
 
 export class KkoryongARStudio {
@@ -34,14 +31,14 @@ export class KkoryongARStudio {
     this.petX = 0.5;
     this.petY = 0.68;
     this.petHat = "👑";
-    this.petScale = 1;
     this.petHappy = 0;
     this.score = 0;
     this.falling = [];
     this.particles = [];
     this.petImages = {};
     this.lastSpawn = 0;
-    this.cakeMode = true;
+    this.lang = "ko";
+    this.uiText = null;
 
     for (const b of AR_BROTHERS) {
       const img = new Image();
@@ -50,12 +47,15 @@ export class KkoryongARStudio {
     }
   }
 
-  open() {
+  open(lang = "ko", uiText = null) {
+    this.lang = lang;
+    this.uiText = uiText;
     this.active = true;
     this.score = 0;
     this.falling = [];
     this.particles = [];
     this.mountEl.classList.remove("hidden");
+    const acts = uiText.arActs;
     this.mountEl.innerHTML = `
       <div class="ar-shell">
         <video id="ar-video" autoplay playsinline muted class="ar-hidden-video"></video>
@@ -63,10 +63,10 @@ export class KkoryongARStudio {
 
         <div class="ar-top">
           <button type="button" class="toca-circle orange" id="ar-back">⬅</button>
-          <div class="ar-score-pill" id="ar-score">🎂 케이크 재료: 0 / 5</div>
+          <div class="ar-score-pill" id="ar-score">${uiText.arScore}: 0 / 5</div>
           <div class="ar-top-right">
-            <a href="https://freepark707-web.github.io/kkoryong-face-battle/" target="_blank" rel="noopener" class="boca-btn amber" style="text-decoration:none;padding:6px 14px;font-size:13px;">😜 표정배틀 AR</a>
-            <button type="button" class="toca-circle pink" id="ar-snap" title="기념사진 저장">📸</button>
+            <a href="https://freepark707-web.github.io/kkoryong-face-battle/" target="_blank" rel="noopener" class="boca-btn amber" style="text-decoration:none;padding:6px 14px;font-size:13px;">${uiText.arFaceGame}</a>
+            <button type="button" class="toca-circle pink" id="ar-snap">📸</button>
           </div>
         </div>
 
@@ -74,16 +74,16 @@ export class KkoryongARStudio {
           ${AR_BROTHERS.map((b, i) => `
             <button type="button" class="ar-pet-btn ${i === this.petIdx ? "active" : ""}" data-pidx="${i}">
               <img src="${b.asset}" alt="${b.nameKo}" />
-              <span>${b.nameKo}</span>
+              <span>${lang === "vi" ? b.nameVi : b.nameKo}</span>
             </button>
           `).join("")}
         </div>
 
         <div class="ar-action-bar">
-          <button type="button" class="ar-act-btn" data-act="feed">🍩 간식 주기</button>
-          <button type="button" class="ar-act-btn" data-act="bubble">🫧 비눗방울</button>
-          <button type="button" class="ar-act-btn" data-act="hat">👑 모자 바꾸기</button>
-          <button type="button" class="ar-act-btn" data-act="pet">💖 쓰담쓰담</button>
+          <button type="button" class="ar-act-btn" data-act="feed">${acts.feed}</button>
+          <button type="button" class="ar-act-btn" data-act="bubble">${acts.bubble}</button>
+          <button type="button" class="ar-act-btn" data-act="hat">${acts.hat}</button>
+          <button type="button" class="ar-act-btn" data-act="pet">${acts.pet}</button>
         </div>
       </div>
     `;
@@ -97,7 +97,6 @@ export class KkoryongARStudio {
     this._onResize = () => this._resize();
     window.addEventListener("resize", this._onResize);
 
-    // Start live front camera!
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 540 } }, audio: false })
         .then((s) => {
@@ -108,12 +107,10 @@ export class KkoryongARStudio {
         .catch(() => {});
     }
 
-    // Touch canvas to move AR pet or pop falling treats!
-    const handleTouch = (ev) => {
+    this.canvas.addEventListener("pointerdown", (ev) => {
       const r = this.canvas.getBoundingClientRect();
       const nx = (ev.clientX - r.left) / r.width;
       const ny = (ev.clientY - r.top) / r.height;
-      // Check if tapped a falling treat!
       for (let i = this.falling.length - 1; i >= 0; i--) {
         const f = this.falling[i];
         if (Math.hypot((f.x - nx) * r.width, (f.y - ny) * r.height) < 52) {
@@ -121,14 +118,12 @@ export class KkoryongARStudio {
           return;
         }
       }
-      // Move Kkoryong pet smoothly to tapped spot!
       this.petX = Math.max(0.14, Math.min(0.86, nx));
       this.petY = Math.max(0.28, Math.min(0.76, ny));
       this.petHappy = 1.0;
       this.audio.pop();
       this._spawnParticles(this.petX, this.petY - 0.08, "✨", 5);
-    };
-    this.canvas.addEventListener("pointerdown", handleTouch);
+    });
 
     this.mountEl.querySelector("#ar-back").addEventListener("click", () => {
       this.audio.click();
@@ -143,7 +138,7 @@ export class KkoryongARStudio {
         const bro = AR_BROTHERS[this.petIdx];
         this.petHappy = 1.0;
         this.audio.equip();
-        this.audio.speak(`${bro.nameKo} 왔어요!`, `${bro.nameVi} đến rồi!`);
+        this.audio.playWord(bro.wordId);
         this._spawnParticles(this.petX, this.petY, "💖", 7);
       });
     });
@@ -155,21 +150,22 @@ export class KkoryongARStudio {
         this.petHappy = 1.0;
         if (a === "feed") {
           this.audio.chomp();
+          this.audio.playWord("react_yummy");
           this._spawnParticles(this.petX, this.petY - 0.08, "🍩", 6);
           this._spawnParticles(this.petX, this.petY - 0.05, "💖", 5);
-          this.audio.speak("냠냠! 맛있어요!", "Ngon quá đi!");
         } else if (a === "bubble") {
           this.audio.splash();
+          this.audio.playWord("soap");
           this._spawnParticles(0.5, 0.5, "🫧", 14);
-          this.audio.speak("비눗방울 팡팡!", "Bong bóng bay lên!");
         } else if (a === "hat") {
           this.petHat = hats[(hats.indexOf(this.petHat) + 1) % hats.length];
           this.audio.equip();
+          this.audio.playWord("crown");
           this._spawnParticles(this.petX, this.petY - 0.14, "✨", 6);
         } else if (a === "pet") {
           this.audio.fanfare();
+          this.audio.playWord("react_giggle");
           this._spawnParticles(this.petX, this.petY - 0.1, "💖", 10);
-          this.audio.speak("기분 최고! 사랑해요!", "Yêu bé quá!");
         }
       });
     });
@@ -194,17 +190,17 @@ export class KkoryongARStudio {
     this.score += 1;
     this.petHappy = 1.0;
     this.audio.chomp();
+    this.audio.playWord(f.wordId);
     this._spawnParticles(f.x, f.y, "💖", 7);
-    this.audio.speak(`${f.ko}!`, f.vi);
     const mod = this.score % 5;
     if (mod === 0) {
-      this.scoreEl.textContent = `🎂 무지개 케이크 완성! (${this.score}개) 🎁`;
+      this.scoreEl.textContent = `${this.uiText.arCakeDone} (${this.score})`;
       this.audio.fanfare();
       this._spawnParticles(0.5, 0.45, "🎂", 10);
       this._spawnParticles(0.5, 0.45, "🎁", 8);
       if (this.onGiftEarned) this.onGiftEarned();
     } else {
-      this.scoreEl.textContent = `🎂 케이크 재료: ${mod} / 5 (총 ${this.score})`;
+      this.scoreEl.textContent = `${this.uiText.arScore}: ${mod} / 5 (${this.score})`;
     }
   }
 
@@ -232,7 +228,6 @@ export class KkoryongARStudio {
     const W = this.canvas.width;
     const H = this.canvas.height;
 
-    // 1) Draw mirrored HD camera (or bright pastel room fallback if no cam)
     if (this.video && this.video.readyState >= 2 && this.video.videoWidth > 0) {
       ctx.save();
       ctx.filter = "brightness(1.06) contrast(1.05) saturate(1.14)";
@@ -253,7 +248,6 @@ export class KkoryongARStudio {
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 2) Spawn falling yummy treats every 1.4s for interactive catching!
     if (now - this.lastSpawn > 1400 && this.falling.length < 6) {
       this.lastSpawn = now;
       const tr = FALLING_TREATS[Math.floor(Math.random() * FALLING_TREATS.length)];
@@ -265,7 +259,6 @@ export class KkoryongARStudio {
       });
     }
 
-    // 3) Update & draw falling treats (also auto-caught by AR Kkoryong pet!)
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (let i = this.falling.length - 1; i >= 0; i--) {
@@ -275,15 +268,11 @@ export class KkoryongARStudio {
         this._catchTreat(f, i);
         continue;
       }
-      if (f.y > 1.08) {
-        this.falling.splice(i, 1);
-        continue;
-      }
+      if (f.y > 1.08) { this.falling.splice(i, 1); continue; }
       ctx.font = "48px sans-serif";
       ctx.fillText(f.emoji, f.x * W, f.y * H);
     }
 
-    // 4) Draw bouncing official AR Kkoryong Pet!
     const bro = AR_BROTHERS[this.petIdx];
     const img = this.petImages[bro.id];
     const bob = Math.sin(now * 0.006) * 8;
@@ -308,7 +297,6 @@ export class KkoryongARStudio {
       }
     }
 
-    // 5) Draw floating particles
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const pt = this.particles[i];
       pt.x += pt.vx;
@@ -328,10 +316,7 @@ export class KkoryongARStudio {
   close() {
     this.active = false;
     if (this.rafId) cancelAnimationFrame(this.rafId);
-    if (this.stream) {
-      this.stream.getTracks().forEach((t) => t.stop());
-      this.stream = null;
-    }
+    if (this.stream) { this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; }
     window.removeEventListener("resize", this._onResize);
     this.mountEl.classList.add("hidden");
     this.mountEl.innerHTML = "";

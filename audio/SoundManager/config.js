@@ -48,13 +48,13 @@ export const SOUND_CONFIG = {
     },
   },
 
-  // 5) 학습 발음(단어 탭 -> 또렷한 1회 재생 · 한/베 이중언어) 설정
+  // 5) 학습 발음(단어 탭 -> 선택 언어로 또렷하게 1회 재생 · 한/베 완전 분리!)
   learning: {
-    defaultLangMode:   "both", // "ko" | "vi" | "both"
-    bilingualGapMs:    220,    // "both" 모드에서 한국어 -> 베트남어 사이 또렷한 호흡 간격
-    allowSynthFallback: true,  // 아직 MP3를 넣지 않은 신규 단어만 브라우저 TTS 안전 폴백
+    defaultLangMode:   "ko",   // "ko" | "vi" (언어 완전 분리 — 혼합 재생 금지!)
+    bilingualGapMs:    220,
+    allowSynthFallback: true,  // 아직 MP3를 넣지 않은 신규 문장만 브라우저 TTS 안전 폴백
     synthRate:         0.98,
-    synthPitch:        1.12,
+    synthPitch:        1.10,
   },
 
   // 6) 키즈 안전 마스터 리미터 (DynamicsCompressorNode — 갑작스러운 피크 100% 차단!)

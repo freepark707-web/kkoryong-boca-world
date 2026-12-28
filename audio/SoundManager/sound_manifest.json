@@ -1,15 +1,44 @@
 {
   "_license_notice": "⚠️ 상업 라이선스 확인된 오디오만 사용 (ElevenLabs 유료 플랜 / Suno Pro / Udio Pro / Stable Audio / Google Lyria 2 / 자체 제작 음원만 등록 — 유튜브·앱스토어 수익화 대비)",
   "_how_to_swap": "파일만 같은 경로에 교체하거나 아래 경로를 바꾸면 코드 수정 없이 전체 사운드가 즉시 교체됩니다.",
-
   "bgm": {
     "_slot_guide": "🎵 Suno / Udio / Stable Audio / Lyria 2 생성 루프 음악을 audio/bgm/ 폴더에 넣고 여기에 등록하세요.",
-    "map":      { "file": "audio/bgm/bgm_house.mp3",    "gain": 0.95, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
-    "house":    { "file": "audio/bgm/bgm_house.mp3",    "gain": 1.00, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
-    "aquarium": { "file": "audio/bgm/bgm_aquarium.mp3", "gain": 1.00, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
-    "bakery":   { "file": "audio/bgm/bgm_bakery.mp3",   "gain": 1.00, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
-    "salon":    { "file": "audio/bgm/bgm_party.mp3",    "gain": 0.92, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
-    "ar":       { "file": "audio/bgm/bgm_party.mp3",    "gain": 0.95, "loop": true, "license": "Lyria 2 (fal.ai commercial)" },
+    "map": {
+      "file": "audio/bgm/bgm_house.mp3",
+      "gain": 0.95,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
+    "house": {
+      "file": "audio/bgm/bgm_house.mp3",
+      "gain": 1.0,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
+    "aquarium": {
+      "file": "audio/bgm/bgm_aquarium.mp3",
+      "gain": 1.0,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
+    "bakery": {
+      "file": "audio/bgm/bgm_bakery.mp3",
+      "gain": 1.0,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
+    "salon": {
+      "file": "audio/bgm/bgm_party.mp3",
+      "gain": 0.92,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
+    "ar": {
+      "file": "audio/bgm/bgm_party.mp3",
+      "gain": 0.95,
+      "loop": true,
+      "license": "Lyria 2 (fal.ai commercial)"
+    },
     "adaptive_excited": {
       "file": "audio/bgm/bgm_party.mp3",
       "gain": 0.42,
@@ -17,108 +46,927 @@
       "license": "Lyria 2 (adaptive excitement layer)"
     }
   },
-
   "sfx": {
     "_slot_guide": "🔊 ElevenLabs text-to-SFX 생성 파일을 audio/sfx/ 폴더에 넣고 여기에 등록하세요.",
-    "pop":      { "file": "audio/sfx/sfx_pop.mp3",      "gain": 0.82, "pitchJitter": 0.10, "volJitter": 0.10, "cooldownMs": 35, "license": "ElevenLabs SFX v2 (commercial)" },
-    "boing":    { "file": "audio/sfx/sfx_boing.mp3",    "gain": 0.70, "pitchJitter": 0.09, "volJitter": 0.10, "cooldownMs": 45, "license": "Studio SFX (commercial)" },
-    "chomp":    { "file": "audio/sfx/sfx_chomp.mp3",    "gain": 0.95, "pitchJitter": 0.07, "volJitter": 0.08, "cooldownMs": 90, "license": "ElevenLabs SFX v2 (commercial)" },
-    "splash":   { "file": "audio/sfx/sfx_splash.mp3",   "gain": 0.90, "pitchJitter": 0.08, "volJitter": 0.10, "cooldownMs": 70, "license": "ElevenLabs SFX v2 (commercial)" },
-    "flush":    { "file": "audio/sfx/sfx_flush.mp3",    "gain": 0.92, "pitchJitter": 0.04, "volJitter": 0.06, "cooldownMs": 220, "license": "ElevenLabs SFX v2 (commercial)" },
-    "cook":     { "file": "audio/sfx/sfx_cook.mp3",     "gain": 0.95, "pitchJitter": 0.04, "volJitter": 0.06, "cooldownMs": 120, "license": "ElevenLabs SFX v2 (commercial)" },
-    "magic":    { "file": "audio/sfx/sfx_magic.mp3",    "gain": 0.88, "pitchJitter": 0.06, "volJitter": 0.08, "cooldownMs": 70, "license": "ElevenLabs SFX v2 (commercial)" },
-    "register": { "file": "audio/sfx/sfx_register.mp3", "gain": 0.90, "pitchJitter": 0.05, "volJitter": 0.08, "cooldownMs": 70, "license": "ElevenLabs SFX v2 (commercial)" },
-    "lullaby":  { "file": "audio/sfx/sfx_lullaby.mp3",  "gain": 0.84, "pitchJitter": 0.00, "volJitter": 0.04, "cooldownMs": 250, "license": "ElevenLabs SFX v2 (commercial)" },
-    "fanfare":  { "file": "audio/sfx/sfx_fanfare.mp3",  "gain": 0.94, "pitchJitter": 0.00, "volJitter": 0.05, "cooldownMs": 250, "license": "ElevenLabs SFX v2 (commercial)" },
-    "dryer":    { "file": "audio/sfx/sfx_dryer.mp3",    "gain": 0.86, "pitchJitter": 0.05, "volJitter": 0.08, "cooldownMs": 180, "license": "ElevenLabs SFX v2 (commercial)" },
-    "giggle":   { "file": "audio/sfx/sfx_giggle.mp3",   "gain": 0.86, "pitchJitter": 0.07, "volJitter": 0.08, "cooldownMs": 140, "license": "Studio SFX (commercial)" },
-    "bubble":   { "file": "audio/sfx/sfx_bubble.mp3",   "gain": 0.78, "pitchJitter": 0.11, "volJitter": 0.12, "cooldownMs": 55, "license": "Studio SFX (commercial)" },
-    "door":     { "file": "audio/sfx/sfx_door.mp3",     "gain": 0.82, "pitchJitter": 0.05, "volJitter": 0.06, "cooldownMs": 160, "license": "Studio SFX (commercial)" },
-    "coin":     { "file": "audio/sfx/sfx_coin.mp3",     "gain": 0.84, "pitchJitter": 0.08, "volJitter": 0.08, "cooldownMs": 50, "license": "Studio SFX (commercial)" }
+    "pop": {
+      "file": "audio/sfx/sfx_pop.mp3",
+      "gain": 0.82,
+      "pitchJitter": 0.1,
+      "volJitter": 0.1,
+      "cooldownMs": 35,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "boing": {
+      "file": "audio/sfx/sfx_boing.mp3",
+      "gain": 0.7,
+      "pitchJitter": 0.09,
+      "volJitter": 0.1,
+      "cooldownMs": 45,
+      "license": "Studio SFX (commercial)"
+    },
+    "chomp": {
+      "file": "audio/sfx/sfx_chomp.mp3",
+      "gain": 0.95,
+      "pitchJitter": 0.07,
+      "volJitter": 0.08,
+      "cooldownMs": 90,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "splash": {
+      "file": "audio/sfx/sfx_splash.mp3",
+      "gain": 0.9,
+      "pitchJitter": 0.08,
+      "volJitter": 0.1,
+      "cooldownMs": 70,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "flush": {
+      "file": "audio/sfx/sfx_flush.mp3",
+      "gain": 0.92,
+      "pitchJitter": 0.04,
+      "volJitter": 0.06,
+      "cooldownMs": 220,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "cook": {
+      "file": "audio/sfx/sfx_cook.mp3",
+      "gain": 0.95,
+      "pitchJitter": 0.04,
+      "volJitter": 0.06,
+      "cooldownMs": 120,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "magic": {
+      "file": "audio/sfx/sfx_magic.mp3",
+      "gain": 0.88,
+      "pitchJitter": 0.06,
+      "volJitter": 0.08,
+      "cooldownMs": 70,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "register": {
+      "file": "audio/sfx/sfx_register.mp3",
+      "gain": 0.9,
+      "pitchJitter": 0.05,
+      "volJitter": 0.08,
+      "cooldownMs": 70,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "lullaby": {
+      "file": "audio/sfx/sfx_lullaby.mp3",
+      "gain": 0.84,
+      "pitchJitter": 0.0,
+      "volJitter": 0.04,
+      "cooldownMs": 250,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "fanfare": {
+      "file": "audio/sfx/sfx_fanfare.mp3",
+      "gain": 0.94,
+      "pitchJitter": 0.0,
+      "volJitter": 0.05,
+      "cooldownMs": 250,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "dryer": {
+      "file": "audio/sfx/sfx_dryer.mp3",
+      "gain": 0.86,
+      "pitchJitter": 0.05,
+      "volJitter": 0.08,
+      "cooldownMs": 180,
+      "license": "ElevenLabs SFX v2 (commercial)"
+    },
+    "giggle": {
+      "file": "audio/sfx/sfx_giggle.mp3",
+      "gain": 0.86,
+      "pitchJitter": 0.07,
+      "volJitter": 0.08,
+      "cooldownMs": 140,
+      "license": "Studio SFX (commercial)"
+    },
+    "bubble": {
+      "file": "audio/sfx/sfx_bubble.mp3",
+      "gain": 0.78,
+      "pitchJitter": 0.11,
+      "volJitter": 0.12,
+      "cooldownMs": 55,
+      "license": "Studio SFX (commercial)"
+    },
+    "door": {
+      "file": "audio/sfx/sfx_door.mp3",
+      "gain": 0.82,
+      "pitchJitter": 0.05,
+      "volJitter": 0.06,
+      "cooldownMs": 160,
+      "license": "Studio SFX (commercial)"
+    },
+    "coin": {
+      "file": "audio/sfx/sfx_coin.mp3",
+      "gain": 0.84,
+      "pitchJitter": 0.08,
+      "volJitter": 0.08,
+      "cooldownMs": 50,
+      "license": "Studio SFX (commercial)"
+    }
   },
-
   "layeredSfx": {
     "_slot_guide": "✨ 레이어링 복합 효과음: 1회 이벤트 = 여러 소리를 ms 시차·피치 오프셋으로 겹쳐 입체 타격/마법감 극대화!",
     "eat_yummy": [
-      { "sfx": "chomp",  "delayMs": 0,   "gain": 1.00, "pitchOffset": 0.00 },
-      { "sfx": "giggle", "delayMs": 170, "gain": 0.58, "pitchOffset": 0.06 }
+      {
+        "sfx": "chomp",
+        "delayMs": 0,
+        "gain": 1.0,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "giggle",
+        "delayMs": 170,
+        "gain": 0.58,
+        "pitchOffset": 0.06
+      }
     ],
     "cook_magic": [
-      { "sfx": "cook",   "delayMs": 0,   "gain": 0.95, "pitchOffset": 0.00 },
-      { "sfx": "bubble", "delayMs": 85,  "gain": 0.65, "pitchOffset": 0.08 },
-      { "sfx": "magic",  "delayMs": 290, "gain": 0.85, "pitchOffset": 0.04 }
+      {
+        "sfx": "cook",
+        "delayMs": 0,
+        "gain": 0.95,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "bubble",
+        "delayMs": 85,
+        "gain": 0.65,
+        "pitchOffset": 0.08
+      },
+      {
+        "sfx": "magic",
+        "delayMs": 290,
+        "gain": 0.85,
+        "pitchOffset": 0.04
+      }
     ],
     "gift_burst": [
-      { "sfx": "pop",     "delayMs": 0,   "gain": 0.85, "pitchOffset": 0.10 },
-      { "sfx": "magic",   "delayMs": 55,  "gain": 0.80, "pitchOffset": 0.00 },
-      { "sfx": "fanfare", "delayMs": 140, "gain": 0.95, "pitchOffset": 0.00 },
-      { "sfx": "coin",    "delayMs": 260, "gain": 0.68, "pitchOffset": 0.08 }
+      {
+        "sfx": "pop",
+        "delayMs": 0,
+        "gain": 0.85,
+        "pitchOffset": 0.1
+      },
+      {
+        "sfx": "magic",
+        "delayMs": 55,
+        "gain": 0.8,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "fanfare",
+        "delayMs": 140,
+        "gain": 0.95,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "coin",
+        "delayMs": 260,
+        "gain": 0.68,
+        "pitchOffset": 0.08
+      }
     ],
     "dress_transform": [
-      { "sfx": "pop",    "delayMs": 0,   "gain": 0.75, "pitchOffset": 0.08 },
-      { "sfx": "magic",  "delayMs": 40,  "gain": 0.92, "pitchOffset": 0.04 },
-      { "sfx": "giggle", "delayMs": 210, "gain": 0.55, "pitchOffset": 0.05 }
+      {
+        "sfx": "pop",
+        "delayMs": 0,
+        "gain": 0.75,
+        "pitchOffset": 0.08
+      },
+      {
+        "sfx": "magic",
+        "delayMs": 40,
+        "gain": 0.92,
+        "pitchOffset": 0.04
+      },
+      {
+        "sfx": "giggle",
+        "delayMs": 210,
+        "gain": 0.55,
+        "pitchOffset": 0.05
+      }
     ],
     "toilet_surprise": [
-      { "sfx": "flush",  "delayMs": 0,   "gain": 0.95, "pitchOffset": 0.00 },
-      { "sfx": "bubble", "delayMs": 170, "gain": 0.72, "pitchOffset": -0.05 }
+      {
+        "sfx": "flush",
+        "delayMs": 0,
+        "gain": 0.95,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "bubble",
+        "delayMs": 170,
+        "gain": 0.72,
+        "pitchOffset": -0.05
+      }
     ],
     "order_ding": [
-      { "sfx": "coin",     "delayMs": 0,  "gain": 0.78, "pitchOffset": 0.05 },
-      { "sfx": "register", "delayMs": 65, "gain": 0.92, "pitchOffset": 0.00 }
+      {
+        "sfx": "coin",
+        "delayMs": 0,
+        "gain": 0.78,
+        "pitchOffset": 0.05
+      },
+      {
+        "sfx": "register",
+        "delayMs": 65,
+        "gain": 0.92,
+        "pitchOffset": 0.0
+      }
     ],
     "splash_party": [
-      { "sfx": "splash", "delayMs": 0,   "gain": 0.95, "pitchOffset": 0.00 },
-      { "sfx": "bubble", "delayMs": 110, "gain": 0.75, "pitchOffset": 0.09 }
+      {
+        "sfx": "splash",
+        "delayMs": 0,
+        "gain": 0.95,
+        "pitchOffset": 0.0
+      },
+      {
+        "sfx": "bubble",
+        "delayMs": 110,
+        "gain": 0.75,
+        "pitchOffset": 0.09
+      }
     ]
   },
-
   "words": {
     "_slot_guide": "🗣️ 학습 단어 발음 사전: 단어ID -> { ko: 파일, vi: 파일, textKo, textVi } (ElevenLabs 등으로 생성한 MP3를 audio/voice/에 넣고 등록!)",
-    "donut":      { "ko": "audio/voice/word_donut_ko.mp3",      "vi": "audio/voice/word_donut_vi.mp3",      "textKo": "도넛",     "textVi": "Bánh donut" },
-    "apple":      { "ko": "audio/voice/word_apple_ko.mp3",      "vi": "audio/voice/word_apple_vi.mp3",      "textKo": "사과",     "textVi": "Quả táo" },
-    "cake":       { "ko": "audio/voice/word_cake_ko.mp3",       "vi": "audio/voice/word_cake_vi.mp3",       "textKo": "케이크",   "textVi": "Bánh kem" },
-    "milk":       { "ko": "audio/voice/word_milk_ko.mp3",       "vi": "audio/voice/word_milk_vi.mp3",       "textKo": "우유",     "textVi": "Sữa tươi" },
-    "bread":      { "ko": "audio/voice/word_bread_ko.mp3",      "vi": "audio/voice/word_bread_vi.mp3",      "textKo": "식빵",     "textVi": "Bánh mì" },
-    "fish":       { "ko": "audio/voice/word_fish_ko.mp3",       "vi": "audio/voice/word_fish_vi.mp3",       "textKo": "물고기",   "textVi": "Con cá" },
-    "octopus":    { "ko": "audio/voice/word_octopus_ko.mp3",    "vi": "audio/voice/word_octopus_vi.mp3",    "textKo": "문어",     "textVi": "Bạch tuộc" },
-    "whale":      { "ko": "audio/voice/word_whale_ko.mp3",      "vi": "audio/voice/word_whale_vi.mp3",      "textKo": "고래",     "textVi": "Cá voi" },
-    "duck":       { "ko": "audio/voice/word_duck_ko.mp3",       "vi": "audio/voice/word_duck_vi.mp3",       "textKo": "오리",     "textVi": "Con vịt" },
-    "pizza":      { "ko": "audio/voice/word_pizza_ko.mp3",      "vi": "audio/voice/word_pizza_vi.mp3",      "textKo": "피자",     "textVi": "Bánh pizza" },
-    "icecream":   { "ko": "audio/voice/word_icecream_ko.mp3",   "vi": "audio/voice/word_icecream_vi.mp3",   "textKo": "아이스크림", "textVi": "Kem ốc quế" },
-    "flower":     { "ko": "audio/voice/word_flower_ko.mp3",     "vi": "audio/voice/word_flower_vi.mp3",     "textKo": "꽃",       "textVi": "Bông hoa" },
-    "rainbow":    { "ko": "audio/voice/word_rainbow_ko.mp3",    "vi": "audio/voice/word_rainbow_vi.mp3",    "textKo": "무지개",   "textVi": "Cầu vồng" },
-    "kkoryong":   { "ko": "audio/voice/word_kkoryong_ko.mp3",   "vi": "audio/voice/word_kkoryong_vi.mp3",   "textKo": "꼬룡이",   "textVi": "Kkoryong" },
-    "ttungryong": { "ko": "audio/voice/word_ttungryong_ko.mp3", "vi": "audio/voice/word_ttungryong_vi.mp3", "textKo": "뚱룡이",   "textVi": "Ttungryong" },
-    "gwiryeong":  { "ko": "audio/voice/word_gwiryeong_ko.mp3",  "vi": "audio/voice/word_gwiryeong_vi.mp3",  "textKo": "귀룡이",   "textVi": "Gwiryeong" },
-    "naryong":    { "ko": "audio/voice/word_naryong_ko.mp3",    "vi": "audio/voice/word_naryong_vi.mp3",    "textKo": "나룡이",   "textVi": "Naryong" },
-
-    "num_1": { "ko": "audio/voice/num_1_ko.mp3", "vi": "audio/voice/num_1_vi.mp3", "textKo": "하나",   "textVi": "Một" },
-    "num_2": { "ko": "audio/voice/num_2_ko.mp3", "vi": "audio/voice/num_2_vi.mp3", "textKo": "둘",     "textVi": "Hai" },
-    "num_3": { "ko": "audio/voice/num_3_ko.mp3", "vi": "audio/voice/num_3_vi.mp3", "textKo": "셋",     "textVi": "Ba" },
-    "num_4": { "ko": "audio/voice/num_4_ko.mp3", "vi": "audio/voice/num_4_vi.mp3", "textKo": "넷",     "textVi": "Bốn" },
-    "num_5": { "ko": "audio/voice/num_5_ko.mp3", "vi": "audio/voice/num_5_vi.mp3", "textKo": "다섯",   "textVi": "Năm" },
-
-    "color_red":    { "ko": "audio/voice/color_red_ko.mp3",    "vi": "audio/voice/color_red_vi.mp3",    "textKo": "빨강", "textVi": "Đỏ" },
-    "color_orange": { "ko": "audio/voice/color_orange_ko.mp3", "vi": "audio/voice/color_orange_vi.mp3", "textKo": "주황", "textVi": "Cam" },
-    "color_yellow": { "ko": "audio/voice/color_yellow_ko.mp3", "vi": "audio/voice/color_yellow_vi.mp3", "textKo": "노랑", "textVi": "Vàng" },
-    "color_green":  { "ko": "audio/voice/color_green_ko.mp3",  "vi": "audio/voice/color_green_vi.mp3",  "textKo": "초록", "textVi": "Xanh lá" },
-    "color_sky":    { "ko": "audio/voice/color_sky_ko.mp3",    "vi": "audio/voice/color_sky_vi.mp3",    "textKo": "하늘", "textVi": "Xanh trời" },
-    "color_blue":   { "ko": "audio/voice/color_blue_ko.mp3",   "vi": "audio/voice/color_blue_vi.mp3",   "textKo": "파랑", "textVi": "Xanh dương" },
-    "color_purple": { "ko": "audio/voice/color_purple_ko.mp3", "vi": "audio/voice/color_purple_vi.mp3", "textKo": "보라", "textVi": "Tím" },
-    "color_pink":   { "ko": "audio/voice/color_pink_ko.mp3",   "vi": "audio/voice/color_pink_vi.mp3",   "textKo": "분홍", "textVi": "Hồng" },
-    "color_cream":  { "ko": "audio/voice/color_cream_ko.mp3",  "vi": "audio/voice/color_cream_vi.mp3",  "textKo": "크림", "textVi": "Kem" },
-
-    "trace_g": { "ko": "audio/voice/trace_g_ko.mp3", "vi": "audio/voice/trace_g_vi.mp3", "textKo": "기역", "textVi": "Gi-yơc" },
-    "trace_n": { "ko": "audio/voice/trace_n_ko.mp3", "vi": "audio/voice/trace_n_vi.mp3", "textKo": "니은", "textVi": "Ni-ưn" },
-    "trace_d": { "ko": "audio/voice/trace_d_ko.mp3", "vi": "audio/voice/trace_d_vi.mp3", "textKo": "디귿", "textVi": "Đi-gưt" },
-    "trace_a": { "ko": "audio/voice/trace_a_ko.mp3", "vi": "audio/voice/trace_a_vi.mp3", "textKo": "아",   "textVi": "Nguyên âm A" },
-
-    "react_yummy":     { "ko": "audio/voice/react_yummy_ko.mp3",     "vi": "audio/voice/react_yummy_vi.mp3",     "textKo": "냠냠 맛있어요!", "textVi": "Ngon quá!" },
-    "react_giggle":    { "ko": "audio/voice/react_giggle_ko.mp3",    "vi": "audio/voice/react_giggle_vi.mp3",    "textKo": "히히히!",       "textVi": "Hi hi hi!" },
-    "react_dance":     { "ko": "audio/voice/react_dance_ko.mp3",     "vi": "audio/voice/react_dance_vi.mp3",     "textKo": "신나요!",       "textVi": "Vui quá!" },
-    "react_transform": { "ko": "audio/voice/react_transform_ko.mp3", "vi": "audio/voice/react_transform_vi.mp3", "textKo": "변신!",         "textVi": "Biến hình!" },
-    "praise":          { "ko": "audio/voice/praise_ko.mp3",          "vi": "audio/voice/praise_vi.mp3",          "textKo": "참 잘했어요!",   "textVi": "Bé giỏi quá!" },
-    "unlock":          { "ko": "audio/voice/unlock_ko.mp3",          "vi": "audio/voice/unlock_vi.mp3",          "textKo": "깜짝 선물!",     "textVi": "Quà bí mật!" }
+    "donut": {
+      "ko": "audio/voice/word_donut_ko.mp3",
+      "vi": "audio/voice/word_donut_vi.mp3",
+      "textKo": "도넛",
+      "textVi": "Bánh donut"
+    },
+    "apple": {
+      "ko": "audio/voice/word_apple_ko.mp3",
+      "vi": "audio/voice/word_apple_vi.mp3",
+      "textKo": "사과",
+      "textVi": "Quả táo"
+    },
+    "cake": {
+      "ko": "audio/voice/word_cake_ko.mp3",
+      "vi": "audio/voice/word_cake_vi.mp3",
+      "textKo": "케이크",
+      "textVi": "Bánh kem"
+    },
+    "milk": {
+      "ko": "audio/voice/word_milk_ko.mp3",
+      "vi": "audio/voice/word_milk_vi.mp3",
+      "textKo": "우유",
+      "textVi": "Sữa tươi"
+    },
+    "bread": {
+      "ko": "audio/voice/word_bread_ko.mp3",
+      "vi": "audio/voice/word_bread_vi.mp3",
+      "textKo": "식빵",
+      "textVi": "Bánh mì"
+    },
+    "fish": {
+      "ko": "audio/voice/word_fish_ko.mp3",
+      "vi": "audio/voice/word_fish_vi.mp3",
+      "textKo": "물고기",
+      "textVi": "Con cá"
+    },
+    "octopus": {
+      "ko": "audio/voice/word_octopus_ko.mp3",
+      "vi": "audio/voice/word_octopus_vi.mp3",
+      "textKo": "문어",
+      "textVi": "Bạch tuộc"
+    },
+    "whale": {
+      "ko": "audio/voice/word_whale_ko.mp3",
+      "vi": "audio/voice/word_whale_vi.mp3",
+      "textKo": "고래",
+      "textVi": "Cá voi"
+    },
+    "duck": {
+      "ko": "audio/voice/word_duck_ko.mp3",
+      "vi": "audio/voice/word_duck_vi.mp3",
+      "textKo": "오리",
+      "textVi": "Con vịt"
+    },
+    "pizza": {
+      "ko": "audio/voice/word_pizza_ko.mp3",
+      "vi": "audio/voice/word_pizza_vi.mp3",
+      "textKo": "피자",
+      "textVi": "Bánh pizza"
+    },
+    "icecream": {
+      "ko": "audio/voice/word_icecream_ko.mp3",
+      "vi": "audio/voice/word_icecream_vi.mp3",
+      "textKo": "아이스크림",
+      "textVi": "Kem ốc quế"
+    },
+    "flower": {
+      "ko": "audio/voice/word_flower_ko.mp3",
+      "vi": "audio/voice/word_flower_vi.mp3",
+      "textKo": "꽃",
+      "textVi": "Bông hoa"
+    },
+    "rainbow": {
+      "ko": "audio/voice/word_rainbow_ko.mp3",
+      "vi": "audio/voice/word_rainbow_vi.mp3",
+      "textKo": "무지개",
+      "textVi": "Cầu vồng"
+    },
+    "kkoryong": {
+      "ko": "audio/voice/word_kkoryong_ko.mp3",
+      "vi": "audio/voice/word_kkoryong_vi.mp3",
+      "textKo": "꼬룡이",
+      "textVi": "Kkoryong"
+    },
+    "ttungryong": {
+      "ko": "audio/voice/word_ttungryong_ko.mp3",
+      "vi": "audio/voice/word_ttungryong_vi.mp3",
+      "textKo": "뚱룡이",
+      "textVi": "Ttungryong"
+    },
+    "gwiryeong": {
+      "ko": "audio/voice/word_gwiryeong_ko.mp3",
+      "vi": "audio/voice/word_gwiryeong_vi.mp3",
+      "textKo": "귀룡이",
+      "textVi": "Gwiryeong"
+    },
+    "naryong": {
+      "ko": "audio/voice/word_naryong_ko.mp3",
+      "vi": "audio/voice/word_naryong_vi.mp3",
+      "textKo": "나룡이",
+      "textVi": "Naryong"
+    },
+    "num_1": {
+      "ko": "audio/voice/num_1_ko.mp3",
+      "vi": "audio/voice/num_1_vi.mp3",
+      "textKo": "하나",
+      "textVi": "Một"
+    },
+    "num_2": {
+      "ko": "audio/voice/num_2_ko.mp3",
+      "vi": "audio/voice/num_2_vi.mp3",
+      "textKo": "둘",
+      "textVi": "Hai"
+    },
+    "num_3": {
+      "ko": "audio/voice/num_3_ko.mp3",
+      "vi": "audio/voice/num_3_vi.mp3",
+      "textKo": "셋",
+      "textVi": "Ba"
+    },
+    "num_4": {
+      "ko": "audio/voice/num_4_ko.mp3",
+      "vi": "audio/voice/num_4_vi.mp3",
+      "textKo": "넷",
+      "textVi": "Bốn"
+    },
+    "num_5": {
+      "ko": "audio/voice/num_5_ko.mp3",
+      "vi": "audio/voice/num_5_vi.mp3",
+      "textKo": "다섯",
+      "textVi": "Năm"
+    },
+    "color_red": {
+      "ko": "audio/voice/color_red_ko.mp3",
+      "vi": "audio/voice/color_red_vi.mp3",
+      "textKo": "빨강",
+      "textVi": "Đỏ"
+    },
+    "color_orange": {
+      "ko": "audio/voice/color_orange_ko.mp3",
+      "vi": "audio/voice/color_orange_vi.mp3",
+      "textKo": "주황",
+      "textVi": "Cam"
+    },
+    "color_yellow": {
+      "ko": "audio/voice/color_yellow_ko.mp3",
+      "vi": "audio/voice/color_yellow_vi.mp3",
+      "textKo": "노랑",
+      "textVi": "Vàng"
+    },
+    "color_green": {
+      "ko": "audio/voice/color_green_ko.mp3",
+      "vi": "audio/voice/color_green_vi.mp3",
+      "textKo": "초록",
+      "textVi": "Xanh lá"
+    },
+    "color_sky": {
+      "ko": "audio/voice/color_sky_ko.mp3",
+      "vi": "audio/voice/color_sky_vi.mp3",
+      "textKo": "하늘",
+      "textVi": "Xanh trời"
+    },
+    "color_blue": {
+      "ko": "audio/voice/color_blue_ko.mp3",
+      "vi": "audio/voice/color_blue_vi.mp3",
+      "textKo": "파랑",
+      "textVi": "Xanh dương"
+    },
+    "color_purple": {
+      "ko": "audio/voice/color_purple_ko.mp3",
+      "vi": "audio/voice/color_purple_vi.mp3",
+      "textKo": "보라",
+      "textVi": "Tím"
+    },
+    "color_pink": {
+      "ko": "audio/voice/color_pink_ko.mp3",
+      "vi": "audio/voice/color_pink_vi.mp3",
+      "textKo": "분홍",
+      "textVi": "Hồng"
+    },
+    "color_cream": {
+      "ko": "audio/voice/color_cream_ko.mp3",
+      "vi": "audio/voice/color_cream_vi.mp3",
+      "textKo": "크림",
+      "textVi": "Kem"
+    },
+    "trace_g": {
+      "ko": "audio/voice/trace_g_ko.mp3",
+      "vi": "audio/voice/trace_g_vi.mp3",
+      "textKo": "기역",
+      "textVi": "Gi-yơc"
+    },
+    "trace_n": {
+      "ko": "audio/voice/trace_n_ko.mp3",
+      "vi": "audio/voice/trace_n_vi.mp3",
+      "textKo": "니은",
+      "textVi": "Ni-ưn"
+    },
+    "trace_d": {
+      "ko": "audio/voice/trace_d_ko.mp3",
+      "vi": "audio/voice/trace_d_vi.mp3",
+      "textKo": "디귿",
+      "textVi": "Đi-gưt"
+    },
+    "trace_a": {
+      "ko": "audio/voice/trace_a_ko.mp3",
+      "vi": "audio/voice/trace_a_vi.mp3",
+      "textKo": "아",
+      "textVi": "Nguyên âm A"
+    },
+    "react_yummy": {
+      "ko": "audio/voice/react_yummy_ko.mp3",
+      "vi": "audio/voice/react_yummy_vi.mp3",
+      "textKo": "냠냠 맛있어요!",
+      "textVi": "Ngon quá!"
+    },
+    "react_giggle": {
+      "ko": "audio/voice/react_giggle_ko.mp3",
+      "vi": "audio/voice/react_giggle_vi.mp3",
+      "textKo": "히히히!",
+      "textVi": "Hi hi hi!"
+    },
+    "react_dance": {
+      "ko": "audio/voice/react_dance_ko.mp3",
+      "vi": "audio/voice/react_dance_vi.mp3",
+      "textKo": "신나요!",
+      "textVi": "Vui quá!"
+    },
+    "react_transform": {
+      "ko": "audio/voice/react_transform_ko.mp3",
+      "vi": "audio/voice/react_transform_vi.mp3",
+      "textKo": "변신!",
+      "textVi": "Biến hình!"
+    },
+    "praise": {
+      "ko": "audio/voice/praise_ko.mp3",
+      "vi": "audio/voice/praise_vi.mp3",
+      "textKo": "참 잘했어요!",
+      "textVi": "Bé giỏi quá!"
+    },
+    "unlock": {
+      "ko": "audio/voice/unlock_ko.mp3",
+      "vi": "audio/voice/unlock_vi.mp3",
+      "textKo": "깜짝 선물!",
+      "textVi": "Quà bí mật!"
+    },
+    "shower": {
+      "ko": "audio/voice/word_shower_ko.mp3",
+      "vi": "audio/voice/word_shower_vi.mp3",
+      "textKo": "샤워기",
+      "textVi": "Vòi hoa sen"
+    },
+    "toilet": {
+      "ko": "audio/voice/word_toilet_ko.mp3",
+      "vi": "audio/voice/word_toilet_vi.mp3",
+      "textKo": "변기",
+      "textVi": "Bồn cầu"
+    },
+    "fridge": {
+      "ko": "audio/voice/word_fridge_ko.mp3",
+      "vi": "audio/voice/word_fridge_vi.mp3",
+      "textKo": "냉장고",
+      "textVi": "Tủ lạnh"
+    },
+    "bed": {
+      "ko": "audio/voice/word_bed_ko.mp3",
+      "vi": "audio/voice/word_bed_vi.mp3",
+      "textKo": "침대",
+      "textVi": "Giường ngủ"
+    },
+    "tub": {
+      "ko": "audio/voice/word_tub_ko.mp3",
+      "vi": "audio/voice/word_tub_vi.mp3",
+      "textKo": "욕조",
+      "textVi": "Bồn tắm"
+    },
+    "lamp": {
+      "ko": "audio/voice/word_lamp_ko.mp3",
+      "vi": "audio/voice/word_lamp_vi.mp3",
+      "textKo": "전등",
+      "textVi": "Đèn ngủ"
+    },
+    "tv": {
+      "ko": "audio/voice/word_tv_ko.mp3",
+      "vi": "audio/voice/word_tv_vi.mp3",
+      "textKo": "텔레비전",
+      "textVi": "Ti vi"
+    },
+    "plant": {
+      "ko": "audio/voice/word_plant_ko.mp3",
+      "vi": "audio/voice/word_plant_vi.mp3",
+      "textKo": "화분",
+      "textVi": "Chậu hoa"
+    },
+    "watering_can": {
+      "ko": "audio/voice/word_watering_can_ko.mp3",
+      "vi": "audio/voice/word_watering_can_vi.mp3",
+      "textKo": "물뿌리개",
+      "textVi": "Bình tưới cây"
+    },
+    "cooking_pot": {
+      "ko": "audio/voice/word_cooking_pot_ko.mp3",
+      "vi": "audio/voice/word_cooking_pot_vi.mp3",
+      "textKo": "요리 냄비",
+      "textVi": "Nồi nấu ăn"
+    },
+    "easel": {
+      "ko": "audio/voice/word_easel_ko.mp3",
+      "vi": "audio/voice/word_easel_vi.mp3",
+      "textKo": "색칠 이젤",
+      "textVi": "Bảng vẽ màu"
+    },
+    "chalkboard": {
+      "ko": "audio/voice/word_chalkboard_ko.mp3",
+      "vi": "audio/voice/word_chalkboard_vi.mp3",
+      "textKo": "글자 칠판",
+      "textVi": "Bảng viết chữ"
+    },
+    "dryer": {
+      "ko": "audio/voice/word_dryer_ko.mp3",
+      "vi": "audio/voice/word_dryer_vi.mp3",
+      "textKo": "헤어 드라이기",
+      "textVi": "Máy sấy tóc"
+    },
+    "register": {
+      "ko": "audio/voice/word_register_ko.mp3",
+      "vi": "audio/voice/word_register_vi.mp3",
+      "textKo": "계산대",
+      "textVi": "Máy tính tiền"
+    },
+    "blender": {
+      "ko": "audio/voice/word_blender_ko.mp3",
+      "vi": "audio/voice/word_blender_vi.mp3",
+      "textKo": "믹서기",
+      "textVi": "Máy xay sinh tố"
+    },
+    "bottle": {
+      "ko": "audio/voice/word_bottle_ko.mp3",
+      "vi": "audio/voice/word_bottle_vi.mp3",
+      "textKo": "아기 젖병",
+      "textVi": "Bình sữa"
+    },
+    "puppy": {
+      "ko": "audio/voice/word_puppy_ko.mp3",
+      "vi": "audio/voice/word_puppy_vi.mp3",
+      "textKo": "강아지",
+      "textVi": "Chú cún con"
+    },
+    "bag": {
+      "ko": "audio/voice/word_bag_ko.mp3",
+      "vi": "audio/voice/word_bag_vi.mp3",
+      "textKo": "공주 가방",
+      "textVi": "Túi xách xinh"
+    },
+    "guitar": {
+      "ko": "audio/voice/word_guitar_ko.mp3",
+      "vi": "audio/voice/word_guitar_vi.mp3",
+      "textKo": "기타",
+      "textVi": "Đàn ghi-ta"
+    },
+    "bear": {
+      "ko": "audio/voice/word_bear_ko.mp3",
+      "vi": "audio/voice/word_bear_vi.mp3",
+      "textKo": "곰인형",
+      "textVi": "Gấu bông"
+    },
+    "toothbrush": {
+      "ko": "audio/voice/word_toothbrush_ko.mp3",
+      "vi": "audio/voice/word_toothbrush_vi.mp3",
+      "textKo": "칫솔",
+      "textVi": "Bàn chải đánh răng"
+    },
+    "wand": {
+      "ko": "audio/voice/word_wand_ko.mp3",
+      "vi": "audio/voice/word_wand_vi.mp3",
+      "textKo": "요술봉",
+      "textVi": "Đũa phép"
+    },
+    "cat": {
+      "ko": "audio/voice/word_cat_ko.mp3",
+      "vi": "audio/voice/word_cat_vi.mp3",
+      "textKo": "아기 고양이",
+      "textVi": "Mèo con"
+    },
+    "mirror": {
+      "ko": "audio/voice/word_mirror_ko.mp3",
+      "vi": "audio/voice/word_mirror_vi.mp3",
+      "textKo": "손거울",
+      "textVi": "Gương cầm tay"
+    },
+    "comb": {
+      "ko": "audio/voice/word_comb_ko.mp3",
+      "vi": "audio/voice/word_comb_vi.mp3",
+      "textKo": "머리빗",
+      "textVi": "Cái lược"
+    },
+    "lipstick": {
+      "ko": "audio/voice/word_lipstick_ko.mp3",
+      "vi": "audio/voice/word_lipstick_vi.mp3",
+      "textKo": "립스틱",
+      "textVi": "Thỏi son"
+    },
+    "perfume": {
+      "ko": "audio/voice/word_perfume_ko.mp3",
+      "vi": "audio/voice/word_perfume_vi.mp3",
+      "textKo": "향수",
+      "textVi": "Nước hoa"
+    },
+    "soap": {
+      "ko": "audio/voice/word_soap_ko.mp3",
+      "vi": "audio/voice/word_soap_vi.mp3",
+      "textKo": "비눗방울",
+      "textVi": "Bong bóng xà phòng"
+    },
+    "strawberry": {
+      "ko": "audio/voice/word_strawberry_ko.mp3",
+      "vi": "audio/voice/word_strawberry_vi.mp3",
+      "textKo": "딸기",
+      "textVi": "Quả dâu tây"
+    },
+    "choco": {
+      "ko": "audio/voice/word_choco_ko.mp3",
+      "vi": "audio/voice/word_choco_vi.mp3",
+      "textKo": "초콜릿",
+      "textVi": "Sô-cô-la"
+    },
+    "cheese": {
+      "ko": "audio/voice/word_cheese_ko.mp3",
+      "vi": "audio/voice/word_cheese_vi.mp3",
+      "textKo": "치즈",
+      "textVi": "Phô mai"
+    },
+    "egg": {
+      "ko": "audio/voice/word_egg_ko.mp3",
+      "vi": "audio/voice/word_egg_vi.mp3",
+      "textKo": "계란",
+      "textVi": "Quả trứng"
+    },
+    "rice": {
+      "ko": "audio/voice/word_rice_ko.mp3",
+      "vi": "audio/voice/word_rice_vi.mp3",
+      "textKo": "흰밥",
+      "textVi": "Cơm trắng"
+    },
+    "watermelon": {
+      "ko": "audio/voice/word_watermelon_ko.mp3",
+      "vi": "audio/voice/word_watermelon_vi.mp3",
+      "textKo": "수박",
+      "textVi": "Quả dưa hấu"
+    },
+    "cupcake": {
+      "ko": "audio/voice/word_cupcake_ko.mp3",
+      "vi": "audio/voice/word_cupcake_vi.mp3",
+      "textKo": "컵케이크",
+      "textVi": "Bánh cupcake"
+    },
+    "boba": {
+      "ko": "audio/voice/word_boba_ko.mp3",
+      "vi": "audio/voice/word_boba_vi.mp3",
+      "textKo": "버블티",
+      "textVi": "Trà sữa"
+    },
+    "smoothie": {
+      "ko": "audio/voice/word_smoothie_ko.mp3",
+      "vi": "audio/voice/word_smoothie_vi.mp3",
+      "textKo": "과일 주스",
+      "textVi": "Sinh tố trái cây"
+    },
+    "omelet": {
+      "ko": "audio/voice/word_omelet_ko.mp3",
+      "vi": "audio/voice/word_omelet_vi.mp3",
+      "textKo": "오므라이스",
+      "textVi": "Cơm cuộn trứng"
+    },
+    "sushi": {
+      "ko": "audio/voice/word_sushi_ko.mp3",
+      "vi": "audio/voice/word_sushi_vi.mp3",
+      "textKo": "초밥",
+      "textVi": "Sushi cá hồi"
+    },
+    "parfait": {
+      "ko": "audio/voice/word_parfait_ko.mp3",
+      "vi": "audio/voice/word_parfait_vi.mp3",
+      "textKo": "딸기 파르페",
+      "textVi": "Kem dâu tây"
+    },
+    "stew": {
+      "ko": "audio/voice/word_stew_ko.mp3",
+      "vi": "audio/voice/word_stew_vi.mp3",
+      "textKo": "마법 스튜",
+      "textVi": "Súp phép thuật"
+    },
+    "dress": {
+      "ko": "audio/voice/word_dress_ko.mp3",
+      "vi": "audio/voice/word_dress_vi.mp3",
+      "textKo": "공주 드레스",
+      "textVi": "Váy công chúa"
+    },
+    "mermaid": {
+      "ko": "audio/voice/word_mermaid_ko.mp3",
+      "vi": "audio/voice/word_mermaid_vi.mp3",
+      "textKo": "인어 꼬리옷",
+      "textVi": "Đuôi nàng tiên cá"
+    },
+    "pajama": {
+      "ko": "audio/voice/word_pajama_ko.mp3",
+      "vi": "audio/voice/word_pajama_vi.mp3",
+      "textKo": "파자마",
+      "textVi": "Bộ đồ ngủ"
+    },
+    "vetcoat": {
+      "ko": "audio/voice/word_vetcoat_ko.mp3",
+      "vi": "audio/voice/word_vetcoat_vi.mp3",
+      "textKo": "의사 가운",
+      "textVi": "Áo bác sĩ"
+    },
+    "crown": {
+      "ko": "audio/voice/word_crown_ko.mp3",
+      "vi": "audio/voice/word_crown_vi.mp3",
+      "textKo": "왕관",
+      "textVi": "Vương miện"
+    },
+    "ribbon": {
+      "ko": "audio/voice/word_ribbon_ko.mp3",
+      "vi": "audio/voice/word_ribbon_vi.mp3",
+      "textKo": "분홍 리본",
+      "textVi": "Nơ hồng"
+    },
+    "unicorn": {
+      "ko": "audio/voice/word_unicorn_ko.mp3",
+      "vi": "audio/voice/word_unicorn_vi.mp3",
+      "textKo": "유니콘 뿔",
+      "textVi": "Sừng kỳ lân"
+    },
+    "shades": {
+      "ko": "audio/voice/word_shades_ko.mp3",
+      "vi": "audio/voice/word_shades_vi.mp3",
+      "textKo": "선글라스",
+      "textVi": "Kính râm"
+    },
+    "straw_hat": {
+      "ko": "audio/voice/word_straw_hat_ko.mp3",
+      "vi": "audio/voice/word_straw_hat_vi.mp3",
+      "textKo": "밀짚모자",
+      "textVi": "Mũ cói"
+    },
+    "chef_hat": {
+      "ko": "audio/voice/word_chef_hat_ko.mp3",
+      "vi": "audio/voice/word_chef_hat_vi.mp3",
+      "textKo": "요리사 모자",
+      "textVi": "Mũ đầu bếp"
+    },
+    "wizard_hat": {
+      "ko": "audio/voice/word_wizard_hat_ko.mp3",
+      "vi": "audio/voice/word_wizard_hat_vi.mp3",
+      "textKo": "마법사 모자",
+      "textVi": "Mũ phù thủy"
+    },
+    "bandage": {
+      "ko": "audio/voice/word_bandage_ko.mp3",
+      "vi": "audio/voice/word_bandage_vi.mp3",
+      "textKo": "반창고",
+      "textVi": "Băng cá nhân"
+    },
+    "steth": {
+      "ko": "audio/voice/word_steth_ko.mp3",
+      "vi": "audio/voice/word_steth_vi.mp3",
+      "textKo": "청진기",
+      "textVi": "Ống nghe bác sĩ"
+    },
+    "med": {
+      "ko": "audio/voice/word_med_ko.mp3",
+      "vi": "audio/voice/word_med_vi.mp3",
+      "textKo": "알약",
+      "textVi": "Viên thuốc"
+    },
+    "goggles": {
+      "ko": "audio/voice/word_goggles_ko.mp3",
+      "vi": "audio/voice/word_goggles_vi.mp3",
+      "textKo": "물안경",
+      "textVi": "Kính lặn"
+    },
+    "mask": {
+      "ko": "audio/voice/word_mask_ko.mp3",
+      "vi": "audio/voice/word_mask_vi.mp3",
+      "textKo": "마스크",
+      "textVi": "Khẩu trang"
+    },
+    "puffer": {
+      "ko": "audio/voice/word_puffer_ko.mp3",
+      "vi": "audio/voice/word_puffer_vi.mp3",
+      "textKo": "복어",
+      "textVi": "Con cá nóc"
+    },
+    "otter": {
+      "ko": "audio/voice/word_otter_ko.mp3",
+      "vi": "audio/voice/word_otter_vi.mp3",
+      "textKo": "수달",
+      "textVi": "Con rái cá"
+    },
+    "seal": {
+      "ko": "audio/voice/word_seal_ko.mp3",
+      "vi": "audio/voice/word_seal_vi.mp3",
+      "textKo": "물개",
+      "textVi": "Con hải cẩu"
+    },
+    "sofa": {
+      "ko": "audio/voice/word_sofa_ko.mp3",
+      "vi": "audio/voice/word_sofa_vi.mp3",
+      "textKo": "구름 소파",
+      "textVi": "Ghế sô-pha mây"
+    },
+    "bunk_bed": {
+      "ko": "audio/voice/word_bunk_bed_ko.mp3",
+      "vi": "audio/voice/word_bunk_bed_vi.mp3",
+      "textKo": "이층 침대",
+      "textVi": "Giường tầng"
+    },
+    "crib": {
+      "ko": "audio/voice/word_crib_ko.mp3",
+      "vi": "audio/voice/word_crib_vi.mp3",
+      "textKo": "아기 요람",
+      "textVi": "Nôi em bé"
+    },
+    "cat_tree": {
+      "ko": "audio/voice/word_cat_tree_ko.mp3",
+      "vi": "audio/voice/word_cat_tree_vi.mp3",
+      "textKo": "캣타워",
+      "textVi": "Nhà cho mèo"
+    },
+    "party_table": {
+      "ko": "audio/voice/word_party_table_ko.mp3",
+      "vi": "audio/voice/word_party_table_vi.mp3",
+      "textKo": "파티 테이블",
+      "textVi": "Bàn tiệc"
+    },
+    "star_lights": {
+      "ko": "audio/voice/word_star_lights_ko.mp3",
+      "vi": "audio/voice/word_star_lights_vi.mp3",
+      "textKo": "별빛 조명",
+      "textVi": "Đèn ngôi sao"
+    },
+    "rug": {
+      "ko": "audio/voice/word_rug_ko.mp3",
+      "vi": "audio/voice/word_rug_vi.mp3",
+      "textKo": "무지개 러그",
+      "textVi": "Thảm cầu vồng"
+    },
+    "fishbowl": {
+      "ko": "audio/voice/word_fishbowl_ko.mp3",
+      "vi": "audio/voice/word_fishbowl_vi.mp3",
+      "textKo": "미니 어항",
+      "textVi": "Bể cá mini"
+    },
+    "piano": {
+      "ko": "audio/voice/word_piano_ko.mp3",
+      "vi": "audio/voice/word_piano_vi.mp3",
+      "textKo": "핑크 피아노",
+      "textVi": "Đàn piano hồng"
+    },
+    "rocking_horse": {
+      "ko": "audio/voice/word_rocking_horse_ko.mp3",
+      "vi": "audio/voice/word_rocking_horse_vi.mp3",
+      "textKo": "흔들목마",
+      "textVi": "Ngựa gỗ bập bênh"
+    },
+    "color_white": {
+      "ko": "audio/voice/word_color_white_ko.mp3",
+      "vi": "audio/voice/word_color_white_vi.mp3",
+      "textKo": "하양",
+      "textVi": "Màu trắng"
+    }
   }
 }

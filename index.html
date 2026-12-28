@@ -15,19 +15,22 @@
   <link rel="apple-touch-icon" href="assets/kkoryong.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#38bdf8" />
-  <link rel="stylesheet" href="styles.css?v=3.0.0" />
+  <link rel="stylesheet" href="styles.css?v=3.2.0" />
 </head>
 <body>
   <div id="app">
 
     <!-- ================================================================== -->
-    <!-- 🌍 VIEW 1: FLOATING ISLAND WORLD MAP (5 WORLDS + FACE DOLL + AR!)  -->
+    <!-- 🌍 VIEW 1: FLOATING ISLAND WORLD MAP (🇰🇷 한국어 / 🇻🇳 Tiếng Việt 분리!) -->
     <!-- ================================================================== -->
     <section id="world-map-view" class="world-map-view">
       <div class="map-top-bar">
         <button id="btn-map-facedoll" class="toca-circle pink pill-wide" type="button"><span id="map-facedoll-label">📸 내 얼굴 인형!</span></button>
-        <button id="btn-map-lang" class="toca-circle pill-wide" type="button">🇰🇷+🇻🇳</button>
-        <button id="btn-map-bgm" class="toca-circle" type="button" title="배경음악">🎵</button>
+        <div class="lang-toggle-group" role="group" aria-label="Language">
+          <button type="button" class="lang-seg active" data-set-lang="ko">🇰🇷 한국어</button>
+          <button type="button" class="lang-seg" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        </div>
+        <button id="btn-map-bgm" class="toca-circle" type="button" title="BGM">🎵</button>
       </div>
 
       <div class="sky-cloud c1">☁️</div>
@@ -120,7 +123,10 @@
           <button id="btn-room-gift" class="toca-circle pink" type="button" title="무료 선물">🎁</button>
           <button id="btn-room-custom" class="toca-circle blue" type="button" title="옷/머리 꾸미기">👗</button>
           <button id="btn-reset-room" class="toca-circle amber" type="button" title="방 정리">🔄</button>
-          <button id="btn-lang" class="toca-circle pill-wide" type="button">🇰🇷+🇻🇳</button>
+          <div class="lang-toggle-group compact" role="group" aria-label="Language">
+            <button type="button" class="lang-seg active" data-set-lang="ko">KR</button>
+            <button type="button" class="lang-seg" data-set-lang="vi">VN</button>
+          </div>
           <button id="btn-bgm" class="toca-circle" type="button">🎵</button>
           <button id="btn-mute" class="toca-circle" type="button">🔊</button>
         </div>
@@ -134,7 +140,7 @@
       <!-- 🛋️ Home Designer Furniture Catalog Drawer -->
       <aside id="furn-drawer" class="furn-drawer hidden">
         <div class="furn-head">
-          <span>🛋️ 가구 꾸미기 (터치해서 방에 놓기!)</span>
+          <span id="furn-drawer-title">🛋️ 가구 꾸미기 (터치해서 방에 놓기!)</span>
           <button type="button" id="btn-furn-close" class="modal-x" style="width:30px;height:30px;font-size:14px;">✕</button>
         </div>
         <div id="furn-grid" class="furn-grid"></div>
@@ -157,6 +163,6 @@
     <div id="modal-host" class="modal-host hidden"></div>
   </div>
 
-  <script type="module" src="src/main.js?v=3.1.0"></script>
+  <script type="module" src="src/main.js?v=3.2.0"></script>
 </body>
 </html>

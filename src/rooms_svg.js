@@ -166,23 +166,28 @@ export function renderFurnitureSvg(fid) {
 // ============================================================================
 // 🏠 4대 룸 배경 (house = 2400px 3칸 광폭 꿈의 아파트!)
 // ============================================================================
-export function renderRoomBackdrop(roomId, state) {
+export function renderRoomBackdrop(roomId, state, uiText = null) {
+  const t = uiText || {
+    easelMini: "색칠", potHint: "재료 2개!", recipeBtn: "레시피",
+    regMini: "딩동!", dryerMini: "슝~", customMini: "꾸미기",
+    tvCh: ["📺 OFF", "꼬룡이 TV!", "바다 여행", "댄스 파티!"],
+  };
   if (roomId === "house") {
     const night = !!state.houseNight;
     const fridgeOpen = !!state.fridgeOpen;
     const showerOn = !!state.showerOn;
     const tvCh = state.tvChannel || 0;
-    const plantStage = state.plantStage || 0; // 0: 새싹 -> 1: 잎 -> 2: 꽃 -> 3: 황금열매!
+    const plantStage = state.plantStage || 0;
     const potItems = state.potIngredients || [];
     const wallArt = state.wallArtSvg
       ? `<div class="wall-art-svg">${state.wallArtSvg}</div>`
       : `<div class="wall-art-empty">🎨✨</div>`;
 
     const tvScreens = [
-      `<div class="tv-off">📺 OFF</div>`,
-      `<div class="tv-ch1"><img src="assets/kkoryong.png" class="tv-kko" /><span>꼬룡이 TV!</span></div>`,
-      `<div class="tv-ch2">🐳🐠🐙<br><small>바다 여행</small></div>`,
-      `<div class="tv-ch3">💃🕺🎵<br><small>댄스 파티!</small></div>`,
+      `<div class="tv-off">${t.tvCh[0]}</div>`,
+      `<div class="tv-ch1"><img src="assets/kkoryong.png" class="tv-kko" /><span>${t.tvCh[1]}</span></div>`,
+      `<div class="tv-ch2">🐳🐠🐙<br><small>${t.tvCh[2]}</small></div>`,
+      `<div class="tv-ch3">💃🕺🎵<br><small>${t.tvCh[3]}</small></div>`,
     ];
     const plantFaces = ["🌱", "🌿", "🌸🌺", "🌟🍓🌺"];
 
@@ -246,7 +251,7 @@ export function renderRoomBackdrop(roomId, state) {
 
         <!-- Magic Coloring Easel -->
         <button type="button" class="furniture fn-w-easel" data-action="open-easel">
-          <div class="easel-board">🎨<small>색칠</small></div>
+          <div class="easel-board">🎨<small>${t.easelMini}</small></div>
         </button>
 
         <!-- Rainbow Chalkboard -->
@@ -264,13 +269,13 @@ export function renderRoomBackdrop(roomId, state) {
 
         <!-- 🍳 GLOWING SECRET RECIPE COOKING POT (Drop any 2 ingredients -> New Dish!) -->
         <div class="furniture fn-pot drop-zone" data-zone="pot" data-action="open-recipes">
-          <div class="pot-slots">${potItems.map((p) => p.emoji).join(" + ") || "재료 2개!"}</div>
+          <div class="pot-slots">${potItems.map((p) => p.emoji).join(" + ") || t.potHint}</div>
           <div class="pot-body">🍳</div>
         </div>
 
         <!-- 📖 Secret Recipe Book Button -->
         <button type="button" class="furniture fn-recipe-btn" data-action="open-recipes">
-          📖<small>레시피 ${(state.foundRecipes || []).length}/8</small>
+          📖<small>${t.recipeBtn} ${(state.foundRecipes || []).length}/8</small>
         </button>
 
         <!-- ===== ZONE 3: BEDROOM & SPA BATHROOM (67%..100%) ===== -->
@@ -362,7 +367,7 @@ export function renderRoomBackdrop(roomId, state) {
           <div class="tray-label">🍽️</div>
         </div>
         <div class="furniture fn-blender drop-zone" data-zone="blender" data-action="blender"><div class="blender-jar">🥤</div></div>
-        <button type="button" class="furniture fn-register" data-action="register">🏧<small>딩동!</small></button>
+        <button type="button" class="furniture fn-register" data-action="register">🏧<small>${t.regMini}</small></button>
       </div>
     `;
   }
@@ -384,8 +389,8 @@ export function renderRoomBackdrop(roomId, state) {
         <rect x="495" y="325" width="370" height="105" rx="18" fill="#f472b6" stroke="${INK}" stroke-width="5"/>
       </svg>
       <div class="furniture fn-chair drop-zone" data-zone="chair">💺</div>
-      <button type="button" class="furniture fn-dryer" data-action="dryer">💨<small>슝~</small></button>
-      <button type="button" class="furniture fn-customizer" data-action="open-customizer">✨👗<br><small>꾸미기</small></button>
+      <button type="button" class="furniture fn-dryer" data-action="dryer">💨<small>${t.dryerMini}</small></button>
+      <button type="button" class="furniture fn-customizer" data-action="open-customizer">✨👗<br><small>${t.customMini}</small></button>
     </div>
   `;
 }

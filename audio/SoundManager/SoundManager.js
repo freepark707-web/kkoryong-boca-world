@@ -496,9 +496,9 @@ export class SoundManager {
     return this.bgmEnabled;
   }
 
-  // ==================== 4) ★ 학습 오디오: 단어ID 기반 한/베 또렷한 발음 재생 ====================
+  // ==================== 4) ★ 학습 오디오: 단어ID 기반 한/베 완전 분리 발음 재생 ====================
   setLangMode(mode) {
-    if (mode === "ko" || mode === "vi" || mode === "both") {
+    if (mode === "ko" || mode === "vi") {
       this.langMode = mode;
     }
   }
@@ -515,25 +515,24 @@ export class SoundManager {
   }
 
   /**
-   * 단어 ID로 또렷한 발음 1회 재생 (데이터 등록: manifest.words[wordId] -> { ko, vi })
-   * @param {string} wordId - 예: "donut", "octopus", "num_3", "color_pink"
-   * @param {"ko"|"vi"|"both"|null} langOverride
+   * 단어 ID로 선택된 언어("ko" 또는 "vi")의 또렷한 발음 1회 재생!
+   * @param {string} wordId - 예: "shower", "toilet", "donut", "octopus", "num_3", "color_pink"
+   * @param {"ko"|"vi"|null} langOverride
    */
   playWord(wordId, langOverride = null) {
     if (this.muted) return false;
     const entry = this.manifest.words[wordId];
     if (!entry) return false;
 
-    const mode = langOverride || this.langMode;
+    const lang = (langOverride === "ko" || langOverride === "vi") ? langOverride : this.langMode;
     this.stopWord();
     const mySeq = this.voiceSeq;
 
-    const files = [];
-    if ((mode === "both" || mode === "ko") && entry.ko) files.push(entry.ko);
-    if ((mode === "both" || mode === "vi") && entry.vi) files.push(entry.vi);
+    const file = entry[lang] || null;
+    const files = file ? [file] : [];
 
     this.stats.wordPlays += 1;
-    this.stats.recentWords.push({ wordId, lang: mode, files: [...files], ts: Math.round(performance.now()) });
+    this.stats.recentWords.push({ wordId, lang, files: [...files], ts: Math.round(performance.now()) });
     if (this.stats.recentWords.length > 20) this.stats.recentWords.shift();
 
     if (files.length > 0) {
@@ -541,9 +540,8 @@ export class SoundManager {
       return true;
     }
 
-    // If manifest entry has text but MP3 file slot is not filled yet, fall back cleanly
     if (this.config.learning.allowSynthFallback) {
-      return this.speakFallbackText(entry.textKo, entry.textVi, mode);
+      return this.speakFallbackText(entry.textKo, entry.textVi, lang);
     }
     return false;
   }
@@ -569,40 +567,43 @@ export class SoundManager {
   }
 
   /**
-   * 한국어 텍스트 키워드로 등록된 단어 ID 자동 탐색 -> 없으면 안전한 폴백 TTS
+   * 정확 일치 단어만 매칭 (절대 1글자 부분 일치로 '아' -> 'Nguyên âm A' 오재생 금지!)
    */
   playWordByText(koText, viText, langOverride = null) {
     if (this.muted) return false;
-    if (koText) {
+    const lang = (langOverride === "ko" || langOverride === "vi") ? langOverride : this.langMode;
+    const norm = (s) => String(s || "").trim().replace(/[!?.~·]/g, "").toLowerCase();
+    const nKo = norm(koText);
+    const nVi = norm(viText);
+
+    if (nKo || nVi) {
       for (const [wid, entry] of Object.entries(this.manifest.words)) {
         if (wid.startsWith("_") || !entry) continue;
-        if (entry.textKo && koText.includes(entry.textKo)) {
-          return this.playWord(wid, langOverride);
+        if ((nKo && norm(entry.textKo) === nKo) || (nVi && norm(entry.textVi) === nVi)) {
+          return this.playWord(wid, lang);
         }
       }
     }
-    return this.speakFallbackText(koText, viText, langOverride || this.langMode);
+    return this.speakFallbackText(koText, viText, lang);
   }
 
-  speakFallbackText(koText, viText, mode = "both") {
+  speakFallbackText(koText, viText, lang = null) {
     if (!this.config.learning.allowSynthFallback) return false;
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+    const active = (lang === "ko" || lang === "vi") ? lang : this.langMode;
+    const text = active === "vi" ? viText : koText;
+    if (!text) return false;
     try {
       this.stopWord();
       this.duckBgm(2100);
-      const queue = [];
-      if ((mode === "both" || mode === "ko") && koText) queue.push({ text: koText, lang: "ko-KR", prefix: "ko" });
-      if ((mode === "both" || mode === "vi") && viText) queue.push({ text: viText, lang: "vi-VN", prefix: "vi" });
-      for (const item of queue) {
-        const u = new SpeechSynthesisUtterance(item.text);
-        u.lang = item.lang;
-        u.rate = this.config.learning.synthRate;
-        u.pitch = this.config.learning.synthPitch;
-        const v = this._synthVoices.find((sv) => (sv.lang || "").toLowerCase().startsWith(item.prefix));
-        if (v) u.voice = v;
-        window.speechSynthesis.speak(u);
-      }
-      return queue.length > 0;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = active === "vi" ? "vi-VN" : "ko-KR";
+      u.rate = this.config.learning.synthRate;
+      u.pitch = this.config.learning.synthPitch;
+      const v = this._synthVoices.find((sv) => (sv.lang || "").toLowerCase().startsWith(active));
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+      return true;
     } catch (_) {
       return false;
     }
